@@ -14,7 +14,7 @@ export default {
       title: t("pages.news.title"),
       description: t("pages.news.description"),
       body: html`
-${pageHeader({ title: t("pages.news.title"), description: t("pages.news.description") })}
+${pageHeader({ title: t("pages.news.title") })}
 ${model.news.length
   ? html`<div class="news-grid">${model.news.map((article) => newsCard(ctx, article))}</div>`
   : emptyState(t("common.empty"))}`,

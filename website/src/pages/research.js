@@ -48,7 +48,6 @@ export default {
     const body = html`
 ${pageHeader({
   title: t("pages.research.title"),
-  description: t("pages.research.description"),
   updated: model.researchUpdated
     ? t("research.last_updated", { date: formatIsoDate(model.researchUpdated, ctx.locale) })
     : null,

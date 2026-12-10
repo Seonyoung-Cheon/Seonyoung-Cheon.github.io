@@ -189,8 +189,8 @@ body {
 }
 
 .page-header {
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-line);
 }
 

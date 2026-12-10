@@ -17,6 +17,17 @@
     });
   }
 
+  // Publication abstracts ---------------------------------------------------
+  document.querySelectorAll(".abstract-toggle").forEach((button) => {
+    const target = document.getElementById(button.getAttribute("aria-controls"));
+    if (!target) return;
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      target.classList.toggle("is-open", open);
+    });
+  });
+
   // Year / scope filters ---------------------------------------------------
   document.querySelectorAll("[data-filter-root]").forEach((root) => {
     const controls = root.querySelector("[data-filter-controls]");

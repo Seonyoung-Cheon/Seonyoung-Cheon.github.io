@@ -3,7 +3,7 @@ import { pageHeader, emptyState } from "../../layout/components/primitives.js";
 import { filterBar } from "../../layout/components/filter-bar.js";
 import { publicationGroups } from "../../layout/components/publication.js";
 
-const TYPES = ["journal", "conference"];
+const TYPES = ["conference", "journal"];
 
 export default {
   id: "publications",
@@ -23,7 +23,7 @@ export default {
     });
 
     const body = html`
-${pageHeader({ title: t("pages.publications.title"), description: t("pages.publications.description") })}
+${pageHeader({ title: t("pages.publications.title") })}
 ${pubs.length
   ? html`<div data-filter-root>
   ${filterBar(ctx, { years, scopes })}

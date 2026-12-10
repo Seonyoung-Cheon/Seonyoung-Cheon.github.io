@@ -92,7 +92,7 @@
       "presentation": "Presentation",
       "pdf": "PDF"
     },
-    "accept_rate": "Accept rate {percent}% ({accepted}/{submitted})"
+    "accept_rate": "Accept rate {percent}%, {accepted}/{submitted}"
   },
   "filters": {
     "label": "Filter",

@@ -12,7 +12,7 @@ export default {
     const scopes = ["international", "domestic"].filter((s) => awards.some((a) => a.scope === s));
 
     const body = html`
-${pageHeader({ title: t("pages.awards.title"), description: t("pages.awards.description") })}
+${pageHeader({ title: t("pages.awards.title") })}
 ${awards.length
   ? html`<div data-filter-root>
   ${filterBar(ctx, { years, scopes })}

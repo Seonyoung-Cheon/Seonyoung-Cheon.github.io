@@ -46,7 +46,7 @@ export default {
     );
 
     const body = html`
-${pageHeader({ title: t("pages.academic-service.title"), description: t("pages.academic-service.description") })}
+${pageHeader({ title: t("pages.academic-service.title") })}
 ${groups.length ? groups : emptyState(t("service.empty"))}`;
 
     return [

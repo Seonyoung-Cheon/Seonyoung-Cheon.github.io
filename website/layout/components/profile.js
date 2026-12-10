@@ -71,7 +71,7 @@ export function profileHero(ctx) {
   return html`<section class="profile" aria-labelledby="profile-name">
   <div class="profile-media">
     ${image
-      ? html`<img class="profile-photo" src="${image}" alt="${t("a11y.profile_photo", { name })}" width="200" height="200" />`
+      ? html`<img class="profile-photo" src="${image}" alt="${t("a11y.profile_photo", { name })}" width="220" height="275" />`
       : html`<div class="profile-photo profile-initials" aria-hidden="true">${profile.initials ?? name.slice(0, 2)}</div>`}
   </div>
   <div class="profile-main">

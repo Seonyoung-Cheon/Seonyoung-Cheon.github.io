@@ -153,7 +153,7 @@
 /* Profile (Home) --------------------------------------------------------- */
 .profile {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: var(--space-7);
   align-items: start;
   margin-bottom: var(--space-8);
@@ -164,6 +164,17 @@
   height: 200px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+img.profile-photo {
+  width: 220px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius) * 1.6);
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: var(--color-surface);
+  box-shadow: 0 12px 32px rgba(27, 31, 39, 0.1);
 }
 
 .profile-initials {
@@ -270,7 +281,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
-  padding: var(--space-4) 0;
+  padding: var(--space-3) 0;
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -291,13 +302,74 @@
 }
 
 .publication-title {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.title-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-left: var(--space-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  vertical-align: 0.05em;
+}
+
+.title-links a::before,
+.title-links .abstract-toggle::before {
+  content: "[";
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.title-links a::after,
+.title-links .abstract-toggle::after {
+  content: "]";
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.abstract-toggle {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.js .abstract-toggle {
+  display: inline;
+}
+
+.abstract-toggle:hover {
+  text-decoration: underline;
+}
+
+.venue-metric {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.venue-status {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .publication-authors,
 .publication-venue {
-  margin: var(--space-1) 0 0;
-  font-size: 0.95rem;
+  margin: 2px 0 0;
+  font-size: 0.93rem;
+}
+
+/* Keep the venue on one line; the full name is available as a tooltip. */
+.publication-venue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .publication-authors {
@@ -321,25 +393,23 @@
   font-style: italic;
 }
 
-.venue-abbr + .venue-full::before {
+.venue-full::before {
   content: "· ";
   font-style: normal;
 }
 
 .publication-abstract {
-  margin-top: var(--space-3);
-  font-size: 0.93rem;
-}
-
-.publication-abstract summary {
-  cursor: pointer;
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.publication-abstract p {
-  margin-top: var(--space-2);
+  margin: var(--space-2) 0 var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-line);
+  background: var(--color-surface);
   color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* With JavaScript, abstracts start collapsed and open via [Abstract]. */
+.js .publication-abstract:not(.is-open) {
+  display: none;
 }
 
 .pub-section + .pub-section {
@@ -347,7 +417,7 @@
 }
 
 .year-group + .year-group {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
 }
 
 .year-heading {
@@ -657,6 +727,11 @@
   .profile-photo {
     width: 132px;
     height: 132px;
+  }
+
+  img.profile-photo {
+    width: 160px;
+    height: auto;
   }
 
   .profile-initials {

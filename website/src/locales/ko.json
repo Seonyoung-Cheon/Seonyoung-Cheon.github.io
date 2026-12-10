@@ -92,7 +92,7 @@
       "presentation": "발표 자료",
       "pdf": "PDF"
     },
-    "accept_rate": "채택률 {percent}% ({accepted}/{submitted})"
+    "accept_rate": "채택률 {percent}%, {accepted}/{submitted}"
   },
   "filters": {
     "label": "필터",
