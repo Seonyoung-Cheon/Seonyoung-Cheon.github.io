@@ -1,4 +1,5 @@
 import { html, raw } from "../../src/html.js";
+import { formatPeriod } from "../../src/i18n.js";
 import { linkList } from "./primitives.js";
 
 const LINK_LABELS = {
@@ -25,6 +26,35 @@ export function cvButtons(ctx) {
         available.length === 1 ? t("cv.download") : t("cv.download_locale", { locale: site.locale_names?.[cvLocale] ?? cvLocale })
       }</a>`
   )}</div>`;
+}
+
+/** One-line education / experience summary shown inside the Home introduction. */
+function briefList(title, items) {
+  if (items.length === 0) return "";
+  return html`<div class="profile-brief">
+  <h2 class="profile-brief-title">${title}</h2>
+  <ul>${items.map(
+    (item) => html`<li><span class="brief-main">${item.main}</span>${item.sub ? html`<span class="brief-sub">, ${item.sub}</span>` : ""}<span class="brief-when">${item.when}</span></li>`
+  )}</ul>
+</div>`;
+}
+
+export function profileBrief(ctx) {
+  const { t, l, model, locale } = ctx;
+  const present = t("home.present");
+  const education = model.education.map((e) => ({
+    main: l(e.degree),
+    sub: l(e.institution),
+    when: formatPeriod(e.start, e.end, locale, present),
+  }));
+  const experience = model.experience
+    .filter((e) => e.type !== "teaching")
+    .map((e) => ({
+      main: l(e.position),
+      sub: l(e.organization),
+      when: formatPeriod(e.start, e.end, locale, present),
+    }));
+  return html`${briefList(t("home.education"), education)}${briefList(t("home.experience"), experience)}`;
 }
 
 export function profileHero(ctx) {
@@ -61,6 +91,7 @@ export function profileHero(ctx) {
     ${interests.length
       ? html`<ul class="tag-list" aria-label="${t("research.interests")}">${interests.map((i) => html`<li>${i}</li>`)}</ul>`
       : ""}
+    ${profileBrief(ctx)}
     ${cvButtons(ctx)}
   </div>
 </section>`;

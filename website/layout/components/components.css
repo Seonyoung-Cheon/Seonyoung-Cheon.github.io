@@ -748,3 +748,48 @@
   color: var(--color-muted);
   font-size: 0.85rem;
 }
+
+/* Home introduction: brief education / experience ------------------------- */
+.profile-brief {
+  margin-top: var(--space-5);
+}
+
+.profile-brief-title {
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.profile-brief ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-brief li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: var(--space-1) 0;
+  font-size: 0.95rem;
+}
+
+.brief-main {
+  font-weight: 600;
+}
+
+.brief-sub {
+  color: var(--color-muted);
+}
+
+.brief-when {
+  margin-left: auto;
+  padding-left: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
