@@ -9,13 +9,12 @@ export default {
     const { t, model } = ctx;
     const awards = model.awards;
     const years = [...new Set(awards.map((a) => a.date.year))];
-    const scopes = ["international", "domestic"].filter((s) => awards.some((a) => a.scope === s));
 
     const body = html`
 ${pageHeader({ title: t("pages.awards.title") })}
 ${awards.length
   ? html`<div data-filter-root>
-  ${filterBar(ctx, { years, scopes })}
+  ${filterBar(ctx, { years, scopes: [] })}
   <div class="award-list" data-filter-group>${awards.map((a) => awardItem(ctx, a, { filterable: true }))}</div>
 </div>`
   : emptyState(t("common.empty"))}`;

@@ -7,7 +7,7 @@ import { siteHeader } from "../components/header.js";
 import { siteFooter } from "../components/footer.js";
 
 export function renderDocument(ctx, { currentId, path, title, description, body }) {
-  const { t, l, locale, locales, asset, pageUrl, model, site, dev } = ctx;
+  const { t, l, locale, locales, asset, pageUrl, model, site, dev, versions } = ctx;
   const name = l(model.profile?.name);
   const fullTitle = title && currentId !== "home" ? `${title} | ${name}` : name;
   const absolute = (href) => (site.site_url ? site.site_url.replace(/\/+$/, "") + href : href);
@@ -27,7 +27,7 @@ ${html`<html lang="${locale}">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="${asset("/assets/css/site.css")}" />
+  <link rel="stylesheet" href="${asset(`/assets/css/site.css?v=${versions.css ?? "0"}`)}" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body data-page="${currentId}">
@@ -37,7 +37,7 @@ ${html`<html lang="${locale}">
     ${body}
   </main>
   ${siteFooter(ctx)}
-  <script src="${asset("/assets/js/main.js")}" defer></script>
+  <script src="${asset(`/assets/js/main.js?v=${versions.js ?? "0"}`)}" defer></script>
   ${dev ? raw('<script src="/__dev/reload.js"></script>') : ""}
 </body>
 </html>`}

@@ -306,46 +306,26 @@ img.profile-photo {
   line-height: 1.45;
 }
 
-.title-links {
+.bracket-links {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-2);
-  margin-left: var(--space-2);
-  font-size: 0.82rem;
-  font-weight: 600;
+  gap: 0 0.7em;
+  margin-left: 0.7em;
+  font-size: 0.84rem;
+  font-weight: 500;
   vertical-align: 0.05em;
 }
 
-.title-links a::before,
-.title-links .abstract-toggle::before {
-  content: "[";
-  color: var(--color-muted);
-  font-weight: 400;
+.bracket-links a {
+  color: var(--color-text);
+  white-space: nowrap;
+  text-decoration: none;
 }
 
-.title-links a::after,
-.title-links .abstract-toggle::after {
-  content: "]";
-  color: var(--color-muted);
-  font-weight: 400;
-}
-
-.abstract-toggle {
-  display: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-primary);
-  font: inherit;
-  cursor: pointer;
-}
-
-.js .abstract-toggle {
-  display: inline;
-}
-
-.abstract-toggle:hover {
+.bracket-links a:hover {
+  color: var(--color-text);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .venue-metric {
@@ -399,17 +379,28 @@ img.profile-photo {
 }
 
 .publication-abstract {
+  margin-top: var(--space-1);
+  font-size: 0.9rem;
+}
+
+.publication-abstract summary {
+  width: fit-content;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.publication-abstract summary:hover {
+  text-decoration: underline;
+}
+
+.publication-abstract p {
   margin: var(--space-2) 0 var(--space-1);
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--color-line);
   background: var(--color-surface);
   color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
-/* With JavaScript, abstracts start collapsed and open via [Abstract]. */
-.js .publication-abstract:not(.is-open) {
-  display: none;
 }
 
 .pub-section + .pub-section {
@@ -524,24 +515,6 @@ img.profile-photo {
   font-size: 0.95rem;
 }
 
-.award-photos {
-  grid-column: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.award-photos img {
-  display: block;
-  width: 140px;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  object-fit: cover;
-}
 
 /* Research --------------------------------------------------------------- */
 .research-overview {
@@ -807,12 +780,6 @@ img.profile-photo {
   .project {
     grid-template-columns: 1fr;
     gap: var(--space-2);
-  }
-}
-
-@media (max-width: 720px) {
-  .award-photos {
-    grid-column: 1;
   }
 }
 

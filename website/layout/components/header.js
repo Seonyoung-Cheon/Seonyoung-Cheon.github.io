@@ -2,11 +2,9 @@ import { html } from "../../src/html.js";
 
 export function siteHeader(ctx, { currentId, path }) {
   const { navigation, l, t, pageUrl, pagePath, locales, locale, site, model } = ctx;
-  const brand = model.profile?.initials ?? l(model.profile?.name);
   return html`<header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="${pageUrl("/")}">
-      <span class="brand-mark" aria-hidden="true">${brand}</span>
       <span class="brand-name">${l(model.profile?.name)}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">

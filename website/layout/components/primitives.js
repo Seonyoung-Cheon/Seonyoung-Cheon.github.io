@@ -51,3 +51,12 @@ export function bulletList(items) {
   if (!items || items.length === 0) return "";
   return html`<ul class="bullet-list">${items.map((item) => html`<li>${raw(item)}</li>`)}</ul>`;
 }
+
+/** Inline "[Paper] [DOI]"-style links; empty hrefs are skipped. */
+export function bracketLinks(items) {
+  const visible = items.filter((item) => item.href);
+  if (visible.length === 0) return "";
+  return html`<span class="bracket-links">${visible.map(
+    (item) => html`<a href="${item.href}" target="_blank" rel="noopener noreferrer">[${item.label}]</a>`
+  )}</span>`;
+}

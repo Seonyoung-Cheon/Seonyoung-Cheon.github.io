@@ -3,6 +3,7 @@
  * Static site build: content/ → validate → model → pages → website/dist/.
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { loadContent } from "./content-loader.js";
@@ -101,12 +102,20 @@ export async function build({ dev = false, outDir = DIST_DIR, log = console } = 
   copyDir(PUBLIC_DIR, outDir);
   copyDir(ASSETS_DIR, path.join(outDir, "assets"));
   copyContentFiles(outDir);
-  writeFile(path.join(outDir, "assets", "css", "site.css"), bundleCss(site.layout ?? { template: "default", theme: "default" }));
+  const css = bundleCss(site.layout ?? { template: "default", theme: "default" });
+  writeFile(path.join(outDir, "assets", "css", "site.css"), css);
+  // Content hashes appended to CSS/JS URLs so browsers fetch new versions after each deploy.
+  const hash = (text) => crypto.createHash("sha256").update(text).digest("hex").slice(0, 10);
+  const jsFile = path.join(ASSETS_DIR, "js", "main.js");
+  const versions = {
+    css: hash(css),
+    js: fs.existsSync(jsFile) ? hash(fs.readFileSync(jsFile)) : "0",
+  };
 
   const buildDate = new Date().toISOString().slice(0, 10);
   let count = 0;
   for (const locale of site.supported_locales) {
-    const ctx = createContext({ site, model, navigation, locale, cvFiles, buildDate, dev });
+    const ctx = createContext({ site, model, navigation, locale, cvFiles, buildDate, dev, versions });
     const prefix = locale === site.default_locale ? "" : `/${locale}`;
     for (const item of navigation) {
       for (const route of pages[item.id].routes(ctx)) {
@@ -118,7 +127,7 @@ export async function build({ dev = false, outDir = DIST_DIR, log = console } = 
   }
 
   // Minimal 404 page in the default locale.
-  const notFoundCtx = createContext({ site, model, navigation, locale: site.default_locale, cvFiles: {}, buildDate, dev });
+  const notFoundCtx = createContext({ site, model, navigation, locale: site.default_locale, cvFiles: {}, buildDate, dev, versions });
   writeFile(
     path.join(outDir, "404.html"),
     renderDocument(notFoundCtx, {

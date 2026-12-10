@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { createMarkdown } from "./markdown.js";
 import { resolveContentFile } from "./paths.js";
 
-export function createContext({ site, model, navigation, locale, cvFiles, buildDate, dev }) {
+export function createContext({ site, model, navigation, locale, cvFiles, buildDate, dev, versions = {} }) {
   const defaultLocale = site.default_locale;
   const base = (site.base_path ?? "/").replace(/\/+$/, "");
   const { t, l, items } = createI18n(locale, defaultLocale);
@@ -49,5 +49,6 @@ export function createContext({ site, model, navigation, locale, cvFiles, buildD
     cvFiles: Object.fromEntries(Object.entries(cvFiles ?? {}).map(([key, file]) => [key, asset(file)])),
     buildDate,
     dev,
+    versions,
   };
 }

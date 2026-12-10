@@ -92,7 +92,7 @@
       "presentation": "발표 자료",
       "pdf": "PDF"
     },
-    "accept_rate": "채택률 {percent}%, {accepted}/{submitted}"
+    "accept_rate": "채택률 {percent}%"
   },
   "filters": {
     "label": "필터",
@@ -120,7 +120,9 @@
     "links": {
       "official": "공식 페이지",
       "announcement": "발표 자료",
-      "certificate": "상장"
+      "certificate": "상장",
+      "photo": "사진",
+      "photo_n": "사진 {n}"
     }
   },
   "news": {

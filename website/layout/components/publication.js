@@ -1,4 +1,5 @@
 import { html, raw, escapeHtml } from "../../src/html.js";
+import { bracketLinks } from "./primitives.js";
 
 function isOwner(ctx, author) {
   const profile = ctx.model.profile;
@@ -21,7 +22,7 @@ function venueMetric(ctx, pub) {
   const acc = metrics.acceptance;
   if (acc) {
     const percent = acc.percent ?? Math.round((acc.accepted * 100) / acc.submitted);
-    parts.push(ctx.t("publications.accept_rate", { percent, accepted: acc.accepted, submitted: acc.submitted }));
+    parts.push(ctx.t("publications.accept_rate", { percent }));
   }
   if (metrics.impact) parts.push(metrics.impact);
   return parts.length ? html` <span class="venue-metric">(${parts.join("; ")})</span>` : "";
@@ -35,13 +36,13 @@ function venueLine(ctx, pub) {
   } <span class="venue-full">${pub.venue.full_name}</span>`;
 }
 
-/** Compact [Paper] [DOI] [PDF] [Code] … links shown on the title line. */
-function titleLinks(ctx, pub, abstractId) {
+/** [Paper] [DOI] [PDF] [Code] … shown next to the title. */
+function titleLinks(ctx, pub) {
   const { t, asset } = ctx;
   const links = pub.links ?? {};
   const href = (value) => (value ? asset(value) : null);
   const doiHref = links.doi ? (links.doi.startsWith("http") ? links.doi : `https://doi.org/${links.doi}`) : null;
-  const items = [
+  return bracketLinks([
     { label: t("publications.links.paper"), href: href(links.paper) },
     { label: t("publications.links.doi"), href: doiHref },
     { label: t("publications.links.pdf"), href: ctx.contentFile("publications", pub.assets?.pdf) },
@@ -51,31 +52,26 @@ function titleLinks(ctx, pub, abstractId) {
     { label: t("publications.links.slides"), href: href(links.slides) },
     { label: t("publications.links.presentation"), href: ctx.contentFile("publications", pub.assets?.presentation) },
     { label: t("publications.links.video"), href: href(links.video) },
-  ].filter((item) => item.href);
-  if (items.length === 0 && !abstractId) return "";
-  return html`<span class="title-links">${items.map(
-    (item) => html`<a href="${item.href}" target="_blank" rel="noopener noreferrer">${item.label}</a>`
-  )}${abstractId
-    ? html`<button type="button" class="abstract-toggle" aria-expanded="false" aria-controls="${abstractId}">${t("publications.abstract")}</button>`
-    : ""}</span>`;
+  ]);
 }
 
-/** One publication entry (three lines: title + links, authors, venue). */
+/** One publication entry: title + links, authors, venue, and a collapsible abstract. */
 export function publicationItem(ctx, pub, { filterable = false } = {}) {
-  const { l } = ctx;
+  const { t, l } = ctx;
   const p = pub.publication;
   const abstract = l(pub.abstract);
-  const abstractId = abstract ? `abstract-${pub.id}` : null;
   const thumbnail = ctx.contentFile("publications", pub.assets?.thumbnail);
   const filterAttrs = filterable ? raw(` data-filter-item data-year="${p.year}" data-scope="${pub.scope}"`) : "";
 
   return html`<article class="publication${thumbnail ? " has-thumbnail" : ""}" id="pub-${pub.id}"${filterAttrs}>
   ${thumbnail ? html`<img class="publication-thumb" src="${thumbnail}" alt="" loading="lazy" />` : ""}
   <div class="publication-body">
-    <h3 class="publication-title"><span class="title-text">${l(pub.title)}</span>${titleLinks(ctx, pub, abstractId)}</h3>
+    <h3 class="publication-title"><span class="title-text">${l(pub.title)}</span>${titleLinks(ctx, pub)}</h3>
     <p class="publication-authors">${authorLine(ctx, pub)}</p>
     <p class="publication-venue" title="${pub.venue.full_name}">${venueLine(ctx, pub)}</p>
-    ${abstractId ? html`<p class="publication-abstract" id="${abstractId}">${abstract}</p>` : ""}
+    ${abstract
+      ? html`<details class="publication-abstract"><summary>${t("publications.abstract")}</summary><p>${abstract}</p></details>`
+      : ""}
   </div>
 </article>`;
 }

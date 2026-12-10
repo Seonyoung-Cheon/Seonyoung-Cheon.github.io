@@ -92,7 +92,7 @@
       "presentation": "Presentation",
       "pdf": "PDF"
     },
-    "accept_rate": "Accept rate {percent}%, {accepted}/{submitted}"
+    "accept_rate": "{percent}% acceptance"
   },
   "filters": {
     "label": "Filter",
@@ -120,7 +120,9 @@
     "links": {
       "official": "Official page",
       "announcement": "Announcement",
-      "certificate": "Certificate"
+      "certificate": "Certificate",
+      "photo": "Photo",
+      "photo_n": "Photo {n}"
     }
   },
   "news": {
