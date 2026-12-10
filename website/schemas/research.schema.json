@@ -1,0 +1,71 @@
+{
+  "$id": "research.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Research",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "title": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "image": {
+            "$ref": "common.schema.json#/definitions/assetPath"
+          },
+          "related_publications": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/definitions/id"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cv": {
+      "$ref": "common.schema.json#/definitions/cvInclude"
+    }
+  },
+  "required": [
+    "overview",
+    "interests",
+    "cv"
+  ],
+  "additionalProperties": false
+}

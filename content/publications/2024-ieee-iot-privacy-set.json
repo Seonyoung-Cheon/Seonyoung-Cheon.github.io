@@ -1,0 +1,70 @@
+{
+  "id": "privacy-set-ieee-iot-2024",
+  "type": "journal",
+  "scope": "international",
+  "title": {
+    "en": "Privacy Set: Privacy-Authority-Aware Compiler for Homomorphic Encryption on Edge-Cloud System",
+    "ko": ""
+  },
+  "authors": [
+    "Dongkwan Kim",
+    "Yongwoo Lee",
+    "Seonyoung Cheon",
+    "Heelim Choi",
+    "Jaeho Lee",
+    "Hoyun Youm",
+    "Dongyoon Lee",
+    "Hanjun Kim"
+  ],
+  "author_roles": {
+    "first_author": false,
+    "corresponding_author": false
+  },
+  "venue": {
+    "name": "IEEE IoT",
+    "full_name": "IEEE Internet of Things Journal",
+    "country": null
+  },
+  "publication": {
+    "year": 2024,
+    "month": 11,
+    "volume": 11,
+    "issue": 21,
+    "pages": "35167-35184",
+    "status": "published"
+  },
+  "metrics": {
+    "acceptance": null,
+    "impact": "IF=8.2, Q1 (JCR 2023)"
+  },
+  "abstract": {
+    "en": "Fully homomorphic encryption (FHE) offers a promising solution for privacy-preserving cloud computing by allowing cloud servers to compute on encrypted data without decryption. However, its applicability is limited by the programming burden of ciphertext management and considerable operational latency. Recently proposed FHE compilers automate ciphertext management, but they transform all data into ciphertexts without filtering private data, thus unnecessarily increasing FHE ciphertexts and the overall latency. This work introduces a new privacy-authority type, called privacy-set (PSet), that allows programmers to annotate authorized devices for each unit of private data. Moreover, this work proposes a new privacy authority-aware compiler that automatically transforms a PSet-annotated plain program into an FHE-enabled edge-cloud cooperative program with operation authority- and latency-aware partitioning. This work evaluates the PSet compiler with six machine learning and deep learning applications, and demonstrates that the PSet compiler performs 4.92 times faster than the existing FHE compilers that do not support edge-cloud partitioning.",
+    "ko": ""
+  },
+  "keywords": {
+    "en": [
+      "Homomorphic Encryption",
+      "Compiler"
+    ],
+    "ko": [
+      "동형암호",
+      "컴파일러"
+    ]
+  },
+  "links": {
+    "paper": "https://ieeexplore.ieee.org/document/10620682",
+    "doi": "10.1109/JIOT.2024.3437356",
+    "project": "",
+    "code": "",
+    "slides": ""
+  },
+  "assets": {
+    "pdf": "pdf/2024-ieee-iot-privacy-set.pdf",
+    "thumbnail": "",
+    "presentation": ""
+  },
+  "cv": {
+    "include": true,
+    "featured": false
+  }
+}

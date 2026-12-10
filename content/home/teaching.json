@@ -1,0 +1,32 @@
+{
+  "teaching": [
+    {
+      "id": "ta-llvm-2024",
+      "role": {
+        "en": "Teaching Assistant",
+        "ko": "조교"
+      },
+      "course": "IR Analysis and Transformation with LLVM",
+      "organization": "SNU Samsung Research Center",
+      "start_date": "2024-09-05",
+      "end_date": "2024-09-06",
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "ta-llvm-2023",
+      "role": {
+        "en": "Teaching Assistant",
+        "ko": "조교"
+      },
+      "course": "IR Analysis and Transformation with LLVM",
+      "organization": "SNU Samsung Research Center",
+      "start_date": "2023-08-31",
+      "end_date": "2023-09-01",
+      "cv": {
+        "include": true
+      }
+    }
+  ]
+}

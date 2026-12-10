@@ -1,0 +1,34 @@
+{
+  "id": "outstanding-graduate-student-2025",
+  "scope": "domestic",
+  "featured": false,
+  "name": {
+    "en": "Outstanding Graduate Student",
+    "ko": ""
+  },
+  "organization": {
+    "en": "Yonsei University, Electrical and Electronic Engineering",
+    "ko": "연세대학교 전기전자공학부"
+  },
+  "category": "other",
+  "date": {
+    "year": 2025,
+    "month": 1
+  },
+  "description": {
+    "en": "5 Students Selected",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

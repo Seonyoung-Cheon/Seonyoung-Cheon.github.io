@@ -1,0 +1,65 @@
+{
+  "default_locale": "en",
+  "supported_locales": ["en", "ko"],
+  "locale_names": {
+    "en": "English",
+    "ko": "한국어"
+  },
+  "site_url": "",
+  "base_path": "/",
+  "layout": {
+    "template": "default",
+    "theme": "default"
+  },
+  "home": {
+    "featured_publications_limit": 5,
+    "featured_awards_limit": 3,
+    "news_limit": 3
+  },
+  "cv": {
+    "enabled": true,
+    "files": {
+      "en": "/cv/cv-en.pdf",
+      "ko": "/cv/cv-ko.pdf"
+    }
+  },
+  "navigation": [
+    {
+      "id": "home",
+      "label": { "en": "Home", "ko": "소개" },
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "research",
+      "label": { "en": "Research", "ko": "연구" },
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "publications",
+      "label": { "en": "Publications", "ko": "논문" },
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "awards",
+      "label": { "en": "Awards", "ko": "수상" },
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "news",
+      "label": { "en": "News", "ko": "소식" },
+      "enabled": true,
+      "order": 5
+    },
+    {
+      "id": "academic-service",
+      "label": { "en": "Academic Service", "ko": "학술 봉사" },
+      "enabled": true,
+      "order": 6,
+      "hide_when_empty": true
+    }
+  ]
+}

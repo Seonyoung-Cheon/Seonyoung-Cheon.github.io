@@ -1,0 +1,67 @@
+{
+  "$id": "site.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Website configuration",
+  "type": "object",
+  "properties": {
+    "default_locale": { "type": "string", "enum": ["en", "ko"] },
+    "supported_locales": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["en", "ko"] }
+    },
+    "locale_names": { "type": "object", "additionalProperties": { "type": "string" } },
+    "site_url": {
+      "description": "Public origin such as https://username.github.io (used for hreflang links). Leave empty if unknown.",
+      "type": "string",
+      "pattern": "^(https?://[^/]+)?$"
+    },
+    "base_path": { "type": "string", "pattern": "^/(.*/)?$" },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "template": { "type": "string", "minLength": 1 },
+        "theme": { "type": "string", "minLength": 1 }
+      },
+      "required": ["template", "theme"],
+      "additionalProperties": false
+    },
+    "home": {
+      "type": "object",
+      "properties": {
+        "featured_publications_limit": { "type": "integer", "minimum": 0 },
+        "featured_awards_limit": { "type": "integer", "minimum": 0 },
+        "news_limit": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "cv": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "files": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^/" } }
+      },
+      "required": ["enabled"],
+      "additionalProperties": false
+    },
+    "navigation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/definitions/id" },
+          "label": { "$ref": "common.schema.json#/definitions/localizedRequired" },
+          "enabled": { "type": "boolean" },
+          "order": { "type": "integer" },
+          "hide_when_empty": { "type": "boolean" }
+        },
+        "required": ["id", "label", "enabled", "order"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["default_locale", "supported_locales", "navigation"],
+  "additionalProperties": false
+}

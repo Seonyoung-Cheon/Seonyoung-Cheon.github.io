@@ -1,0 +1,34 @@
+{
+  "id": "asplos-eurosys-contest-2025",
+  "scope": "international",
+  "featured": true,
+  "name": {
+    "en": "ASPLOS/EuroSys 2025 Contest Track Award Third Place (AWS)",
+    "ko": ""
+  },
+  "organization": {
+    "en": "Amazon Web Services (AWS)",
+    "ko": ""
+  },
+  "category": "competition",
+  "date": {
+    "year": 2025,
+    "month": 3
+  },
+  "description": {
+    "en": "Contest on \"Optimized Neuron Kernel Inference (NKI) Implementation of Llama 3.2 1B (Inference)\"",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$id": "teaching.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Home / Teaching",
+  "type": "object",
+  "properties": {
+    "teaching": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "role": {
+            "$ref": "common.schema.json#/definitions/textOrLocalized"
+          },
+          "course": {
+            "$ref": "common.schema.json#/definitions/textOrLocalized"
+          },
+          "organization": {
+            "$ref": "common.schema.json#/definitions/textOrLocalized"
+          },
+          "start_date": {
+            "$ref": "common.schema.json#/definitions/isoDate"
+          },
+          "end_date": {
+            "$ref": "common.schema.json#/definitions/nullableIsoDate"
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/localizedOptional"
+          },
+          "cv": {
+            "$ref": "common.schema.json#/definitions/cvInclude"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "course",
+          "organization",
+          "start_date",
+          "cv"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "teaching"
+  ],
+  "additionalProperties": false
+}

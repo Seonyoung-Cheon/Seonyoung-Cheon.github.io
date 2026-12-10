@@ -1,0 +1,104 @@
+{
+  "experience": [
+    {
+      "id": "exp-graduate-researcher",
+      "type": "research",
+      "position": {
+        "en": "Graduate Researcher",
+        "ko": "대학원 연구원"
+      },
+      "organization": {
+        "en": "Compiler Optimization Research Lab",
+        "ko": ""
+      },
+      "advisor": {
+        "en": "Hanjun Kim",
+        "ko": ""
+      },
+      "location": null,
+      "start": {
+        "year": 2021,
+        "month": 9
+      },
+      "end": {
+        "year": 2026,
+        "month": 8
+      },
+      "highlights": {
+        "en": [
+          "Privacy-preserving ML/DL Compiler with fully homomorphic encryption (Open-source Project).",
+          "CPU–GPU Architectures: Research on profiling-driven detection of pitfalls for CPU-GPU Unified Memory.",
+          "High Level Synthesis: Research on cross-level scheduling/pipelining for irregular nested loops.",
+          "Skills: LLVM, MLIR, C/C++, Python, CUDA"
+        ]
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "exp-undergraduate-researcher",
+      "type": "research",
+      "position": {
+        "en": "Undergraduate Researcher",
+        "ko": "학부 연구생"
+      },
+      "organization": {
+        "en": "Compiler Optimization Research Lab",
+        "ko": ""
+      },
+      "advisor": null,
+      "location": null,
+      "start": {
+        "year": 2020,
+        "month": 9
+      },
+      "end": {
+        "year": 2021,
+        "month": 8
+      },
+      "highlights": {
+        "en": [
+          "Built privacy-preserving ML models on SIMD ciphertext (LR/MR/PR, MLP, LeNet)",
+          "Accelerated homomorphic encryption with CUDA; presented at PACT’22 SRC."
+        ]
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "exp-lg-cns-intern",
+      "type": "internship",
+      "position": {
+        "en": "Software Engineer Intern",
+        "ko": "소프트웨어 엔지니어 인턴"
+      },
+      "organization": {
+        "en": "Security Platform Team, LG CNS",
+        "ko": ""
+      },
+      "advisor": null,
+      "location": {
+        "en": "Seoul, Korea",
+        "ko": "서울"
+      },
+      "start": {
+        "year": 2020,
+        "month": 7
+      },
+      "end": {
+        "year": 2020,
+        "month": 8
+      },
+      "highlights": {
+        "en": [
+          "Developed security vulnerability diagnosis solution for AWS elastic container service"
+        ]
+      },
+      "cv": {
+        "include": true
+      }
+    }
+  ]
+}

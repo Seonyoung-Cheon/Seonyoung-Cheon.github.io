@@ -1,0 +1,93 @@
+{
+  "$id": "award.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Award",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/definitions/id"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/definitions/scope"
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "name": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "organization": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "research",
+        "paper",
+        "competition",
+        "scholarship",
+        "fellowship",
+        "teaching",
+        "service",
+        "other"
+      ]
+    },
+    "date": {
+      "$ref": "common.schema.json#/definitions/yearMonth"
+    },
+    "description": {
+      "$ref": "common.schema.json#/definitions/localizedOptional"
+    },
+    "rank": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "official": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "announcement": {
+          "$ref": "common.schema.json#/definitions/link"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "certificate": {
+          "$ref": "common.schema.json#/definitions/contentFile",
+          "description": "Certificate scan (PDF or image), e.g. attachments/2024-humantech-certificate.pdf"
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/definitions/contentFile"
+          },
+          "description": "Award photos, e.g. attachments/2024-humantech-photo.png"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cv": {
+      "$ref": "common.schema.json#/definitions/cvInclude"
+    },
+    "end": {
+      "$ref": "common.schema.json#/definitions/nullableYearMonth"
+    }
+  },
+  "required": [
+    "id",
+    "scope",
+    "name",
+    "organization",
+    "category",
+    "date",
+    "cv"
+  ],
+  "additionalProperties": false
+}

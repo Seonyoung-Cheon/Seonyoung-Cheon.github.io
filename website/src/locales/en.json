@@ -1,0 +1,158 @@
+{
+  "a11y": {
+    "skip_to_content": "Skip to content",
+    "main_navigation": "Main navigation",
+    "toggle_navigation": "Toggle navigation",
+    "language": "Language",
+    "profile_photo": "Profile photo of {name}"
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "description": "Profile, education, and experience."
+    },
+    "research": {
+      "title": "Research",
+      "description": "Research interests and ongoing directions."
+    },
+    "publications": {
+      "title": "Publications",
+      "description": "Journal and conference publications."
+    },
+    "awards": {
+      "title": "Awards",
+      "description": "Honors and awards."
+    },
+    "news": {
+      "title": "News",
+      "description": "Recent news and activities."
+    },
+    "academic-service": {
+      "title": "Academic Service",
+      "description": "Contributions to the research community."
+    }
+  },
+  "home": {
+    "about": "About",
+    "education": "Education",
+    "experience": "Experience",
+    "selected_publications": "Selected Publications",
+    "honors": "Selected Awards",
+    "recent_news": "Recent News",
+    "view_all": "View all",
+    "advisor": "Advisor",
+    "present": "Present",
+    "expected": "Expected",
+    "email": "Email",
+    "location": "Location",
+    "teaching": "Teaching",
+    "gpa": "GPA",
+    "coursework": "Coursework"
+  },
+  "cv": {
+    "download": "Download CV",
+    "download_locale": "CV ({locale})"
+  },
+  "research": {
+    "interests": "Research Interests",
+    "topics": "Research Topics",
+    "related_publications": "Related publications",
+    "projects": "Research Projects",
+    "additional_projects": "Additional Projects",
+    "code": "Code",
+    "project": "Project",
+    "paper": "Paper"
+  },
+  "publications": {
+    "journal": "Journal Publications",
+    "conference": "Conference Publications",
+    "first_author": "First author",
+    "corresponding_author": "Corresponding author",
+    "equal_contribution": "Equal contribution",
+    "abstract": "Abstract",
+    "count": "{count} publications",
+    "status": {
+      "published": "Published",
+      "accepted": "Accepted",
+      "to-appear": "To appear",
+      "in-press": "In press",
+      "under-review": "Under review",
+      "preprint": "Preprint"
+    },
+    "links": {
+      "paper": "Paper",
+      "doi": "DOI",
+      "project": "Project",
+      "code": "Code",
+      "slides": "Slides",
+      "video": "Video",
+      "arxiv": "arXiv",
+      "presentation": "Presentation",
+      "pdf": "PDF"
+    },
+    "accept_rate": "Accept rate {percent}% ({accepted}/{submitted})"
+  },
+  "filters": {
+    "label": "Filter",
+    "year": "Year",
+    "scope": "Scope",
+    "all": "All",
+    "all_years": "All years",
+    "no_results": "No records match the selected filters."
+  },
+  "scope": {
+    "international": "International",
+    "domestic": "Domestic"
+  },
+  "awards": {
+    "category": {
+      "research": "Research",
+      "paper": "Paper",
+      "competition": "Competition",
+      "scholarship": "Scholarship",
+      "fellowship": "Fellowship",
+      "teaching": "Teaching",
+      "service": "Service",
+      "other": "Other"
+    },
+    "links": {
+      "official": "Official page",
+      "announcement": "Announcement",
+      "certificate": "Certificate"
+    }
+  },
+  "news": {
+    "back": "Back to News",
+    "read_more": "Read more",
+    "links": "Links",
+    "category": {
+      "research": "Research",
+      "publication": "Publication",
+      "award": "Award",
+      "conference": "Conference",
+      "activity": "Activity"
+    }
+  },
+  "service": {
+    "empty": "No activities yet.",
+    "category": {
+      "conference-committee": "Conference Committee",
+      "program-committee": "Program Committee",
+      "organizing-committee": "Organizing Committee",
+      "journal-reviewer": "Journal Reviewer",
+      "conference-reviewer": "Conference Reviewer",
+      "editorial-board": "Editorial Board",
+      "workshop-organizer": "Workshop Organizer",
+      "community": "Community Service",
+      "other": "Other Activities"
+    }
+  },
+  "common": {
+    "empty": "Nothing to show yet.",
+    "featured": "Featured"
+  },
+  "footer": {
+    "rights": "© {year} {name}",
+    "updated": "Last updated {date}"
+  }
+}

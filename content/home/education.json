@@ -1,0 +1,81 @@
+{
+  "education": [
+    {
+      "id": "edu-ms-phd",
+      "degree": {
+        "en": "Integrated M.S./Ph.D. in Electrical and Electronic Engineering",
+        "ko": "전기전자공학 석박사통합과정"
+      },
+      "institution": {
+        "en": "Yonsei University",
+        "ko": "연세대학교"
+      },
+      "advisor": {
+        "en": "Prof. Hanjun Kim",
+        "ko": ""
+      },
+      "start": {
+        "year": 2021,
+        "month": 9
+      },
+      "end": {
+        "year": 2026,
+        "month": 8
+      },
+      "status": "expected",
+      "gpa": "4.16/4.3",
+      "coursework": {
+        "en": [
+          "Compiler Design",
+          "Program Analysis",
+          "Parallel Processor Design",
+          "AI Accelerators"
+        ]
+      },
+      "description": {
+        "en": "",
+        "ko": ""
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "edu-bachelor",
+      "degree": {
+        "en": "Bachelor in Electrical and Electronic Engineering",
+        "ko": "전기전자공학 학사"
+      },
+      "institution": {
+        "en": "Yonsei University",
+        "ko": "연세대학교"
+      },
+      "advisor": null,
+      "start": {
+        "year": 2017,
+        "month": 3
+      },
+      "end": {
+        "year": 2021,
+        "month": 8
+      },
+      "status": "completed",
+      "gpa": "3.93/4.3",
+      "coursework": {
+        "en": [
+          "Operating Systems",
+          "Computer Architecture",
+          "Microprocessor",
+          "Information Security"
+        ]
+      },
+      "description": {
+        "en": "",
+        "ko": ""
+      },
+      "cv": {
+        "include": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "merit-paper-award-2025",
+  "scope": "domestic",
+  "featured": false,
+  "name": {
+    "en": "Merit Academic Paper Award (Security'24 Paper)",
+    "ko": ""
+  },
+  "organization": {
+    "en": "Yonsei University, Electrical and Electronic Engineering",
+    "ko": "연세대학교 전기전자공학부"
+  },
+  "category": "paper",
+  "date": {
+    "year": 2025,
+    "month": 1
+  },
+  "description": {
+    "en": "",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

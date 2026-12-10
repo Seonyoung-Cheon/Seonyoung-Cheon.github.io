@@ -1,0 +1,88 @@
+{
+  "$id": "profile.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Home / Profile",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/definitions/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "initials": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6
+    },
+    "author_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "title": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "affiliation": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "location": {
+      "$ref": "common.schema.json#/definitions/localizedOptional"
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "image": {
+      "$ref": "common.schema.json#/definitions/assetPath"
+    },
+    "biography": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/definitions/link"
+      }
+    },
+    "cv": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "boolean"
+        },
+        "email": {
+          "description": "Email shown on the CV instead of the website email.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "links": {
+          "description": "Keys of `links` to show in the CV header, in order.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "include"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "title",
+    "affiliation",
+    "biography",
+    "cv"
+  ],
+  "additionalProperties": false
+}

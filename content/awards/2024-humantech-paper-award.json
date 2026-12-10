@@ -1,0 +1,34 @@
+{
+  "id": "humantech-paper-award-2024",
+  "scope": "domestic",
+  "featured": true,
+  "name": {
+    "en": "The 30th Humantech Paper Awards: Silver Prize (Security'24 Paper)",
+    "ko": "제30회 삼성휴먼테크논문대상 은상 (Security'24 논문)"
+  },
+  "organization": {
+    "en": "Samsung Electronics Co.",
+    "ko": "삼성전자"
+  },
+  "category": "paper",
+  "date": {
+    "year": 2024,
+    "month": 2
+  },
+  "description": {
+    "en": "2nd in Computer Science out of 1,158 submissions",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

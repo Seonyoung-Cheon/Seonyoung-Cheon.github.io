@@ -1,0 +1,564 @@
+% =============================================================================
+% Academic CV template (based on seonyoung_full_cv/main.tex, RenderCV style)
+%
+% cv/scripts/generate_cv.py fills each @@PLACEHOLDER@@ (on non-comment lines)
+% with content from content/. Styling lives here; academic records do not.
+%
+% Placeholders (wrap each in @@...@@):
+%   LANGUAGE_SETUP   extra packages/fonts for the selected language
+%   PDF_TITLE, NAME, CONTACT, LAST_UPDATED
+%   EDUCATION, EXPERIENCE, RESEARCH_PROJECTS, ADDITIONAL_PROJECTS,
+%   PUBLICATIONS, AWARDS, ACTIVITIES, TEACHING
+% Reorder or remove the section placeholders below to change the CV layout.
+%
+% Engines: pdfLaTeX (English only) or XeLaTeX/Tectonic (English and Korean).
+% =============================================================================
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=2 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Seonyoung Cheon CV},
+    pdfauthor={Seonyoung Cheon},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% XeLaTeX/Tectonic: use the OpenType version of Charter (same design).
+\ifPDFTeX\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{XCharter-Roman.otf}{%
+        \setmainfont{XCharter}[
+            Extension=.otf,
+            UprightFont=*-Roman,
+            BoldFont=*-Bold,
+            ItalicFont=*-Italic,
+            BoldItalicFont=*-BoldItalic
+        ]%
+    }{}
+\fi
+\usepackage{xetexko}
+\IfFontExistsTF{Noto Serif CJK KR}{\setmainhangulfont{Noto Serif CJK KR}\setsanshangulfont{Noto Serif CJK KR}}{\IfFontExistsTF{Noto Sans CJK KR}{\setmainhangulfont{Noto Sans CJK KR}\setsanshangulfont{Noto Sans CJK KR}}{\IfFontExistsTF{Nanum Myeongjo}{\setmainhangulfont{Nanum Myeongjo}\setsanshangulfont{Nanum Myeongjo}}{\IfFontExistsTF{Apple SD Gothic Neo}{\setmainhangulfont{Apple SD Gothic Neo}\setsanshangulfont{Apple SD Gothic Neo}}{\IfFontExistsTF{UnBatang}{\setmainhangulfont{UnBatang}\setsanshangulfont{UnBatang}}{}}}}}
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\pagenumbering{gobble} % no page numbering
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{최종 수정 2026년 12월}\hspace{\widthof{최종 수정 2026년 12월}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% Highlight the CV owner's name in author lists:
+\newcommand{\SY}[1]{{\textit{\textbf{{#1}}}}}
+
+% One-line detail under an entry (indented like highlights, without a bullet):
+\newcommand{\entrydetail}[1]{%
+    \begin{onecolentry}
+        \begin{adjustwidth}{10pt}{0pt}#1\end{adjustwidth}
+    \end{onecolentry}%
+}
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont Seonyoung Cheon
+
+        \vspace{5 pt}
+
+        \normalsize
+        \mbox{연세대학교, 대한민국}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{mailto:seonyoung.cheon@gmail.com}{seonyoung.cheon@gmail.com}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://github.com/Seonyoung-Cheon}{github.com/Seonyoung-Cheon}}%
+    \end{header}
+
+    \vspace{5 pt - 0.3 cm}
+
+    \section{학력}
+
+        \begin{twocolentry}{
+            2021.09 – 2026.08
+        }
+            \textbf{연세대학교}, 전기전자공학 석박사통합과정\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \mbox{[GPA 4.16/4.3]} Compiler Design, Program Analysis, Parallel Processor Design, AI Accelerators, 등
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+
+        \begin{twocolentry}{
+            2017.03 – 2021.08
+        }
+            \textbf{연세대학교}, 전기전자공학 학사\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \mbox{[GPA 3.93/4.3]} Operating Systems, Computer Architecture, Microprocessor, Information Security, 등
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{경력}
+
+        \begin{twocolentry}{
+            2021.09 – 2026.08
+        }
+            \textbf{대학원 연구원}, Compiler Optimization Research Lab -- 지도교수: Hanjun Kim\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Privacy-preserving ML/DL Compiler with fully homomorphic encryption (Open-source Project).
+                \item CPU–GPU Architectures: Research on profiling-driven detection of pitfalls for CPU-GPU Unified Memory.
+                \item High Level Synthesis: Research on cross-level scheduling/pipelining for irregular nested loops.
+                \item Skills: LLVM, MLIR, C/C++, Python, CUDA
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2020.09 – 2021.08
+        }
+            \textbf{학부 연구생}, Compiler Optimization Research Lab\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built privacy-preserving ML models on SIMD ciphertext (LR/MR/PR, MLP, LeNet)
+                \item Accelerated homomorphic encryption with CUDA; presented at PACT'22 SRC.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2020.07 – 2020.08
+        }
+            \textbf{소프트웨어 엔지니어 인턴}, Security Platform Team, LG CNS -- 서울\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Developed security vulnerability diagnosis solution for AWS elastic container service
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{연구 프로젝트}
+
+        \begin{twocolentry}{
+            2023.11 – 2024.10
+        }
+            \textbf{Loop-aware Bootstrapping Placement Compiler for Privacy-Preserving ML}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{[Project Lead (6-person)]} Lead end-to-end research: problem framing, overall implementation, paper drafting
+                \item Implemented loop-carried variable packing, depth–aware unrolling, and bootstrapping target-level tuning.
+                \item Result: +27\% performance, 11× code size reduction, 209× faster compile time
+                \item 1 paper published (ASPLOS'25), 1 patent filed, 2 awards, 5 citations (Google Scholar)
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2022.09 – 2023.10
+        }
+            \textbf{Automatic Bootstrap Placement Compiler for Privacy-Preserving DL} \href{https://github.com/corelab-src/dacapo}{[git]}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{[Project Lead (4-person)]} Lead end-to-end research: problem framing, overall implementation, paper drafting
+                \item Developed bootstrapping-placement with liveness analysis, bypass-edge filtering and cost-aware placement.
+                \item Result: +21\% performance, proved reducing bootstrapping does not guarantee lower end-to-end latency.
+                \item 1 paper published (USENIX Security'24), 1 patent filed, 3 awards, 44 citations (Google Scholar)
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2021.09 – 2022.09
+        }
+            \textbf{Error-Latency-Aware Scale Management Compiler for Privacy-Preserving ML}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \mbox{[Collaborator (3-person)]} Implemented benchmarks, conducted experiments, and supported the paper.
+                \item Result: +41.8\% performance, Better error-latency trade-off, 15526× scale management time.
+                \item 3 paper published, 2 patent filed, total 71 citations (Google Scholar)
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2024.09 – 2025.11
+        }
+            \textbf{Cross-level Barrier-free Pipelining for Irregular Nested Loops in HLS}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \mbox{[Collaborator (6-person)]} Assisted brainstorming on research direction, and supported paper drafting
+                \item Result: 1 paper accepted (CGO'26), 5.46x speed up over dynamic HLS on irregular workload benchmarks
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{기타 프로젝트}
+
+        \begin{twocolentry}{
+            2025.06 – 2025.09
+        }
+            \textbf{Optimizing Neuron Kernel Inference Implementation of Llama 3.2}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \mbox{[Team Member (7-person)]} Fused the attention MLP and size-aware dispatched matmuls to Trainium or CPU.
+                \item Result: Reducing interface calls and +7\% performance, 3rd Place on ASPLOS/EuroSys Contest (hosted by AWS).
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2025.06 – 2025.09
+        }
+            \textbf{Optimizing TSVC benchmarks on RISC-V with LLVM}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{[Team Lead (3-person)]} Roadmapping, role assignment, and implementation direction
+                \item Implemented LLVM loop vectorization passes and designed a cost model for vector-width selection.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2020.07 – 2020.08
+        }
+            \textbf{Developing security vulnerability diagnosis solution for AWS ECS}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \mbox{[Undergraduate Intern]} Configured security audit checks and implemented a log verification program in Python.
+                \item Result: Automated AWS ECS task-definition 4 audits (logging, privileged mode, task user, execution IAM role)
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{논문}
+        \begin{samepage}
+            \begin{onecolentry}
+            \begin{enumerate}
+                \item Sungwoo Yun, \SY{Seonyoung Cheon}, Dongkwan Kim, Heelim Choi, Kunmo Jeong, Chan Lee, Yongwoo Lee, and Hanjun Kim, ``\href{https://ieeexplore.ieee.org/document/11395206}{Selene: Cross-Level Barrier-Free Pipelining for Irregular Nested Loops in High-Level Synthesis}'' in \textit{CGO 2026}. -- \textbf{채택률: 31\% (44/142)} \\
+                \item \SY{Seonyoung Cheon}, Yongwoo Lee, Hoyun Youm, Dongkwan Kim, Sungwoo Yun, Kunmo Jeong, Dongyoon Lee, and Hanjun Kim, ``\href{https://dl.acm.org/doi/10.1145/3669940.3707275}{HALO: Loop-aware Bootstrapping Management for Fully Homomorphic Encryption}'' in \textit{ASPLOS 2025}. -- \textbf{채택률: 12\% (65/510)} \\
+                \item Dongkwan Kim, Yongwoo Lee, \SY{Seonyoung Cheon}, Heelim Choi, Jaeho Lee, Hoyun Youm, Dongyoon Lee, and Hanjun Kim, ``\href{https://ieeexplore.ieee.org/document/10620682}{Privacy Set: Privacy-Authority-Aware Compiler for Homomorphic Encryption on Edge-Cloud System}'' in IEEE Internet of Things Journal, vol. 11, no. 21, pp. 35167--35184, 2024.11. -- \textbf{IF=8.2, Q1 (JCR 2023)} \\
+                \item \SY{Seonyoung Cheon}, Yongwoo Lee, Dongkwan Kim, Ju Min Lee, Sunchul Jung, Taekyung Kim, Dongyoon Lee, and Hanjun Kim, ``\href{https://dl.acm.org/doi/10.5555/3698900.3699291}{DaCapo: Automatic Bootstrapping Management for Efficient Fully Homomorphic Encryption}'' in \textit{USENIX Security 2024}. -- \textbf{채택률: 18\% (417/2276)} \\
+                \item Yongwoo Lee, \SY{Seonyoung Cheon}, Dongkwan Kim, Dongyoon Lee, and Hanjun Kim, ``\href{https://dl.acm.org/doi/10.1145/3617232.3624870}{Performance-aware Scale Analysis with Reserve for Homomorphic Encryption}'' in \textit{ASPLOS 2024}. -- \textbf{채택률: 16\% (28/173)} \\
+                \item Yongwoo Lee, \SY{Seonyoung Cheon}, Dongkwan Kim, Dongyoon Lee, and Hanjun Kim, ``\href{https://dl.acm.org/doi/10.5555/3620237.3620500}{ELASM: Error-Latency-Aware Scale Management for Fully Homomorphic Encryption}'' in \textit{USENIX Security 2023}. -- \textbf{채택률: 33\% (190/569)} \\
+                \item Yongwoo Lee, Seonyeong Heo, \SY{Seonyoung Cheon}, Shinnung Jeong, Changsu Kim, Eunkyung Kim, Dongyoon Lee, and Hanjun Kim, ``\href{https://dl.acm.org/doi/10.1109/CGO53902.2022.9741265}{HECATE: Performance-Aware Scale Optimization for Homomorphic Encryption Compiler}'' in \textit{CGO 2022}. -- \textbf{채택률: 27\% (27/99)} \\
+            \vspace{0.2 cm}
+            \end{enumerate}
+        \end{onecolentry}
+        \end{samepage}
+
+
+    \section{수상}
+
+        \begin{twocolentry}{
+            2025.10
+        }
+            \textbf{Grand Prize, Industry–Academia Collaboration Best Paper Award}\end{twocolentry}
+
+\entrydetail{삼성전자}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2025.03
+        }
+            \textbf{ASPLOS/EuroSys 2025 Contest Track Award Third Place (AWS)}\end{twocolentry}
+
+\entrydetail{Amazon Web Services (AWS), Contest on ``Optimized Neuron Kernel Inference (NKI) Implementation of Llama 3.2 1B (Inference)''}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2025.02
+        }
+            \textbf{Best Poster Award: Silver Prize (ASPLOS'25 Paper)}\end{twocolentry}
+
+\entrydetail{한국정보과학회 컴퓨터시스템소사이어티 동계 워크샵}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2025.01
+        }
+            \textbf{Merit Academic Paper Award (Security'24 Paper)}\end{twocolentry}
+
+\entrydetail{연세대학교 전기전자공학부}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2025.01
+        }
+            \textbf{Outstanding Graduate Student}\end{twocolentry}
+
+\entrydetail{연세대학교 전기전자공학부, 5 Students Selected}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2024.02
+        }
+            \textbf{제30회 삼성휴먼테크논문대상 은상 (Security'24 논문)}\end{twocolentry}
+
+\entrydetail{삼성전자, 2nd in Computer Science out of 1,158 submissions}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2024.01
+        }
+            \textbf{Best Poster Award (Security'24 Paper)}\end{twocolentry}
+
+\entrydetail{한국정보과학회 컴퓨터시스템소사이어티 동계 워크샵, 5 Posters Selected (Top 5)}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2023.09
+        }
+            \textbf{Grand Prize (FHE Compiler for Privacy-preserving Machine Learning)}\end{twocolentry}
+
+\entrydetail{ICT Challenge hosted by Ministry of Science and ICT, Republic of Korea, 2nd of 79 teams}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2017.09 – 2021.06
+        }
+            \textbf{Scholarship Student}\end{twocolentry}
+
+\entrydetail{YUHA PUREUN foundation, Full Scholarship for all 4 years}
+
+        \vspace{0.15 cm}
+
+        \begin{twocolentry}{
+            2018
+        }
+            \textbf{Honors (Academic Excellence Award)}\end{twocolentry}
+
+\entrydetail{연세대학교, Spring 2018, Fall 2017, Spring 2017}
+
+
+    \section{학술 활동}
+
+        \begin{twocolentry}{
+            
+        }
+            \textbf{국제 학술대회 위원회}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Artifact Evaluation Committee: USENIX Security Symposium, 2025
+                \item Artifact Evaluation Committee: Languages, Compilers, Tools and Theory of Embedded Systems (LCTES), 2023
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+
+        \begin{twocolentry}{
+            
+        }
+            \textbf{국제 학술지 심사위원}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Reviewer: IEEE Transactions on Information Forensics and Security (TIFS), 2025.11
+                \item Reviewer: IEEE Transactions on Dependable and Secure Computing (TDSC), 2024.04
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{강의}
+
+        \begin{twocolentry}{
+            
+        }
+            \textbf{조교}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item IR Analysis and Transformation with LLVM, SNU Samsung Research Center, 2024.09.05 – 09.06
+                \item IR Analysis and Transformation with LLVM, SNU Samsung Research Center, 2023.08.31 – 09.01
+            \end{highlights}
+        \end{onecolentry}
+
+
+
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "id": "industry-academia-best-paper-2025",
+  "scope": "domestic",
+  "featured": true,
+  "name": {
+    "en": "Grand Prize, Industry–Academia Collaboration Best Paper Award",
+    "ko": ""
+  },
+  "organization": {
+    "en": "Samsung Electronics Co.",
+    "ko": "삼성전자"
+  },
+  "category": "paper",
+  "date": {
+    "year": 2025,
+    "month": 10
+  },
+  "description": {
+    "en": "",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

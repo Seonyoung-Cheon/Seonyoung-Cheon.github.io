@@ -1,0 +1,41 @@
+{
+  "id": "profile",
+  "name": {
+    "en": "Seonyoung Cheon",
+    "ko": ""
+  },
+  "initials": "SENN",
+  "author_aliases": [
+    "S. Cheon"
+  ],
+  "title": {
+    "en": "Integrated M.S./Ph.D. Student",
+    "ko": "석박사통합과정"
+  },
+  "affiliation": {
+    "en": "Yonsei University",
+    "ko": "연세대학교"
+  },
+  "location": {
+    "en": "Republic of Korea",
+    "ko": "대한민국"
+  },
+  "email": "{firstname}.{lastname}@gmail.com",
+  "image": null,
+  "biography": {
+    "en": "I am an integrated M.S./Ph.D. student in Electrical and Electronic Engineering at Yonsei University, advised by Prof. Hanjun Kim in the Compiler Optimization Research Lab.\n\nI build compilers that make privacy-preserving machine learning with fully homomorphic encryption (FHE) practical, automating bootstrapping placement and scale management. I also work on high-level synthesis and CPU–GPU unified memory. My work has appeared at ASPLOS, USENIX Security, and CGO.",
+    "ko": "연세대학교 전기전자공학과 석박사통합과정 학생으로, 컴파일러 최적화 연구실에서 김한준 교수님의 지도를 받고 있습니다.\n\n완전 동형암호(FHE)를 이용한 프라이버시 보존 머신러닝을 실용적으로 만드는 컴파일러를 연구하며, 부트스트래핑 배치와 스케일 관리를 자동화합니다. 또한 상위 수준 합성(HLS)과 CPU–GPU 통합 메모리를 연구하고 있습니다. 연구 결과를 ASPLOS, USENIX Security, CGO에 발표했습니다."
+  },
+  "links": {
+    "github": "https://github.com/Seonyoung-Cheon",
+    "scholar": null,
+    "linkedin": null
+  },
+  "cv": {
+    "include": true,
+    "email": "seonyoung.cheon@gmail.com",
+    "links": [
+      "github"
+    ]
+  }
+}

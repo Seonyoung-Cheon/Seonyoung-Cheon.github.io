@@ -1,0 +1,207 @@
+{
+  "$id": "common.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shared definitions",
+  "definitions": {
+    "localizedRequired": {
+      "description": "Language-keyed text. English is required and must not be empty; Korean is optional.",
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ko": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "localizedOptional": {
+      "description": "Language-keyed text where every value may be empty.",
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "ko": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "localizedList": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ko": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "textOrLocalized": {
+      "description": "A plain string (proper noun kept in original form) or language-keyed text with required English.",
+      "type": [
+        "string",
+        "object"
+      ],
+      "minLength": 1,
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ko": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "nullableLocalizedOptional": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "ko": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "international",
+        "domestic"
+      ]
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "month": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 12
+    },
+    "yearMonth": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "$ref": "#/definitions/year"
+        },
+        "month": {
+          "$ref": "#/definitions/month"
+        }
+      },
+      "required": [
+        "year"
+      ],
+      "additionalProperties": false
+    },
+    "nullableYearMonth": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "year": {
+          "$ref": "#/definitions/year"
+        },
+        "month": {
+          "$ref": "#/definitions/month"
+        }
+      },
+      "required": [
+        "year"
+      ],
+      "additionalProperties": false
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "nullableIsoDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "link": {
+      "description": "Absolute URL, site-relative path, or empty/null when unavailable.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assetPath": {
+      "description": "Site-relative path such as /assets/images/photo.jpg, or empty/null.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(/.*)?$"
+    },
+    "cvInclude": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include"
+      ],
+      "additionalProperties": false
+    },
+    "nullableScope": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "international",
+        "domestic",
+        null
+      ]
+    },
+    "contentFile": {
+      "description": "File next to the content (e.g. pdf/2025-asplos-halo.pdf, relative to this JSON file's folder), a site path starting with /, or empty.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(|/.*|(?!\\.\\.)[A-Za-z0-9._/-]+)$"
+    }
+  }
+}

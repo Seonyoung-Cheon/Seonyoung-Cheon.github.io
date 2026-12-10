@@ -1,0 +1,76 @@
+{
+  "activities": [
+    {
+      "id": "aec-usenix-security-2025",
+      "category": "conference-committee",
+      "role": "Artifact Evaluation Committee",
+      "organization": "USENIX Security Symposium",
+      "year": 2025,
+      "month": null,
+      "start_date": null,
+      "end_date": null,
+      "scope": "international",
+      "description": {
+        "en": "",
+        "ko": ""
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "aec-lctes-2023",
+      "category": "conference-committee",
+      "role": "Artifact Evaluation Committee",
+      "organization": "Languages, Compilers, Tools and Theory of Embedded Systems (LCTES)",
+      "year": 2023,
+      "month": null,
+      "start_date": null,
+      "end_date": null,
+      "scope": "international",
+      "description": {
+        "en": "",
+        "ko": ""
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "reviewer-tifs-2025",
+      "category": "journal-reviewer",
+      "role": "Reviewer",
+      "organization": "IEEE Transactions on Information Forensics and Security (TIFS)",
+      "year": 2025,
+      "month": 11,
+      "start_date": null,
+      "end_date": null,
+      "scope": "international",
+      "description": {
+        "en": "",
+        "ko": ""
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
+      "id": "reviewer-tdsc-2024",
+      "category": "journal-reviewer",
+      "role": "Reviewer",
+      "organization": "IEEE Transactions on Dependable and Secure Computing (TDSC)",
+      "year": 2024,
+      "month": 4,
+      "start_date": null,
+      "end_date": null,
+      "scope": "international",
+      "description": {
+        "en": "",
+        "ko": ""
+      },
+      "cv": {
+        "include": true
+      }
+    }
+  ]
+}

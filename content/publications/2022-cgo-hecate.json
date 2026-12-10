@@ -1,0 +1,74 @@
+{
+  "id": "hecate-cgo-2022",
+  "type": "conference",
+  "scope": "international",
+  "title": {
+    "en": "HECATE: Performance-Aware Scale Optimization for Homomorphic Encryption Compiler",
+    "ko": ""
+  },
+  "authors": [
+    "Yongwoo Lee",
+    "Seonyeong Heo",
+    "Seonyoung Cheon",
+    "Shinnung Jeong",
+    "Changsu Kim",
+    "Eunkyung Kim",
+    "Dongyoon Lee",
+    "Hanjun Kim"
+  ],
+  "author_roles": {
+    "first_author": false,
+    "corresponding_author": false
+  },
+  "venue": {
+    "name": "CGO",
+    "full_name": "IEEE/ACM International Symposium on Code Generation and Optimization",
+    "country": "Republic of Korea"
+  },
+  "publication": {
+    "year": 2022,
+    "month": 4,
+    "volume": null,
+    "issue": null,
+    "pages": "193-204",
+    "status": "published"
+  },
+  "metrics": {
+    "acceptance": {
+      "accepted": 27,
+      "submitted": 99,
+      "percent": 27
+    },
+    "impact": null
+  },
+  "abstract": {
+    "en": "Despite the benefit of Fully Homomorphic Encryption (FHE) that supports encrypted computation, writing an efficient FHE application is challenging due to magnitude scale management. Each FHE operation increases scales of ciphertext and leaving the scales high harms performance of the following FHE operations. Thus, rescaling ciphertext is inevitable to optimize an FHE application, but since FHE requires programmers to match the rescaling levels of operands of each FHE operation, programmers should rescale ciphertext reflecting the entire FHE application. Although recently proposed FHE compilers reduce the programming burden by automatically manipulating ciphertext scales, they fail to fully optimize the FHE application because they greedily rescale the ciphertext without considering their performance impacts throughout the entire application. This work proposes HECATE, a new FHE compiler framework that optimizes scales of ciphertext reflecting their rescaling levels and performance impact. With a new type system that embeds the scale and rescaling level, and a new rescaling operation called downscale, HECATE makes various scale management plans, analyzes their expected performance, and finds the optimal rescaling points throughout the entire FHE application. This work implements HECATE on top of the MLIR framework with a Python frontend and shows that HECATE achieves 27% speedup over the state-of-the-art approach for various FHE applications.",
+    "ko": ""
+  },
+  "keywords": {
+    "en": [
+      "Homomorphic Encryption",
+      "Compiler"
+    ],
+    "ko": [
+      "동형암호",
+      "컴파일러"
+    ]
+  },
+  "links": {
+    "paper": "https://dl.acm.org/doi/10.1109/CGO53902.2022.9741265",
+    "doi": "10.1109/CGO53902.2022.9741265",
+    "project": "",
+    "code": "",
+    "slides": ""
+  },
+  "assets": {
+    "pdf": "pdf/2022-cgo-hecate.pdf",
+    "thumbnail": "",
+    "presentation": ""
+  },
+  "cv": {
+    "include": true,
+    "featured": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yonsei-academic-excellence-2018",
+  "scope": "domestic",
+  "featured": false,
+  "name": {
+    "en": "Honors (Academic Excellence Award)",
+    "ko": ""
+  },
+  "organization": {
+    "en": "Yonsei University",
+    "ko": "연세대학교"
+  },
+  "category": "scholarship",
+  "date": {
+    "year": 2018,
+    "month": null
+  },
+  "description": {
+    "en": "Spring 2018, Fall 2017, Spring 2017",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

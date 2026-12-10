@@ -1,128 +1,110 @@
-# Personal Homepage
+# Academic Homepage
 
-A personal homepage built with GitHub Pages and Jekyll. The site is organized as separate pages, and most content can be edited by writing Markdown files.
+A data-driven, bilingual (English / 한국어) academic homepage and CV generator.
+All academic information lives in `content/` as JSON or Markdown. The website
+(`website/`) and the LaTeX CV (`cv/`) are both generated from it, so they
+always show the same records. See [AGENTS.md](AGENTS.md) for the full specification.
 
-## Pages
+## Quick start
 
-- `index.md`: Home
-- `about.md`: About and News
-- `publications.md`: Publications
-- `recognition.md`: Recognition
-- `blog.md`: Blog list
-- `_posts/*.md`: Individual blog posts
-
-## What should I edit?
-
-### 1. Basic information
-
-Update your name, initials, email address, affiliation, interests, and social links in `_config.yml`.
-
-```yml
-title: Your Name
-initials: YN
-email: your.email@example.com
+```bash
+npm install
+npm run dev            # http://localhost:4000 (rebuilds and reloads on every change)
+npm run build          # static site → website/dist/
+npm run validate:data  # check every content file
+npm run cv:all         # CV PDFs → website/public/cv/ (also: cv:en, cv:ko, cv:tex)
 ```
 
-### 2. Homepage
+Requirements: Node.js 20+, Python 3.9+, and XeLaTeX **or** [Tectonic](https://tectonic-typesetting.github.io)
+for CV PDFs. `npm run cv:tex` writes only the `.tex` files and does not need a TeX engine.
 
-Edit the homepage introduction in `index.md`.
-
-### 3. About and News
-
-Edit the About section text in `about.md`.
-
-Add News items by creating Markdown files in the `_news/` folder.
-
-Example: `_news/2026-08-new-paper.md`
-
-```md
----
-date: 2026-08-04
-label: Aug 2026
----
-
-My new paper was accepted to a conference.
-```
-
-### 4. Publications
-
-Add Markdown files to the `_publications/` folder.
-
-Example: `_publications/2026-paper-title.md`
-
-```md
----
-title: Paper Title
-year: 2026
-authors: <strong>Your Name</strong>, Co-author
-venue: Conference / Journal Name
-links:
-  - label: Paper
-    url: https://example.com
-  - label: Code
-    url: https://github.com/example/repo
----
-```
-
-### 5. Recognition
-
-Add Markdown files to the `_recognitions/` folder.
-
-Example: `_recognitions/2026-award.md`
-
-```md
----
-title: Award or Activity Name
-year: 2026
----
-
-Describe the organization, presentation, award, or activity.
-```
-
-### 6. Blog posts
-
-Add Markdown files to `_posts/` using the `YYYY-MM-DD-title.md` format.
-
-```md
----
-layout: post
-title: Post Title
-date: 2026-08-04
-reading_time: 3 min read
----
-
-Write the body in Markdown.
-```
-
-## File structure
+## Layout
 
 ```text
-_config.yml              # Site-wide settings
-index.md                 # Home page
-about.md                 # About and News page
-publications.md          # Publications page
-recognition.md           # Recognition page
-blog.md                  # Blog list page
-_news/*.md               # News items
-_publications/*.md       # Publication items
-_recognitions/*.md       # Recognition items
-_posts/*.md              # Blog posts
-_layouts/*.html          # Jekyll layouts; usually no need to edit
-_includes/*.html         # Shared header/footer; usually no need to edit
-assets/css/styles.css    # Design styles
-assets/js/main.js        # Mobile menu and subtle reveal effect
-assets/images/           # Image files
+content/                     ← edit this; each top-level folder = one menu
+├── home/                    profile.json, education.json, experience.json, teaching.json
+├── research/                research.json, projects.json (shown in listed order)
+├── publications/            {year}-{venue}-{alias}.json (type: journal | conference)
+│   └── pdf/                 paper PDFs → served at /publications/pdf/…
+├── awards/                  {year}-{alias}.json
+│   └── attachments/         certificates (PDF/image) and photos → /awards/attachments/…
+├── news/                    {year}-{alias}/en.md + ko.md
+└── academic-service/        academic-service.json
+website/
+├── site.json                navigation (labels, order, visibility), locales, CV links
+├── src/                     loader, model, i18n, pages, build
+│   ├── pages/               one module per menu
+│   └── locales/             UI strings (en.json, ko.json)
+├── layout/
+│   ├── templates/           page frame (default.js + default.css)
+│   ├── components/          reusable blocks (publication, award, timeline, …)
+│   └── themes/              colors, fonts, spacing (default.css)
+├── schemas/                 JSON Schemas for every content type
+├── scripts/                 validate.js, dev-server.js
+├── assets/                  images → served at /assets/…
+└── public/                  copied to site root (CV PDFs at /cv/…)
+cv/
+├── templates/cv.tex         LaTeX template (RenderCV style, from seonyoung_full_cv) with @@PLACEHOLDER@@ markers
+├── scripts/generate_cv.py   content → .tex → PDF
+└── generated/               intermediate .tex files
 ```
 
-## Deploy with GitHub Pages
+## Editing content
 
-1. Create a GitHub repository named `<username>.github.io`.
-2. Push the files in this folder to the root of that repository.
-3. Go to Repository Settings → Pages.
-4. Select `Deploy from a branch`.
-5. Choose the `main` branch and `/root` folder.
-6. After a short while, visit `https://<username>.github.io`.
+| Task | What to do |
+|---|---|
+| Profile / bio | `content/home/profile.json` (`biography` supports Markdown) |
+| Add a publication | New file `content/publications/{year}-{venue}-{alias}.json` with `"type": "journal"` or `"conference"` |
+| Attach a paper PDF | Put it in `content/publications/pdf/` and set `"assets": { "pdf": "pdf/<file>.pdf" }` |
+| Add an award | New file `content/awards/{year}-{alias}.json` |
+| Attach a certificate / photos | Put files in `content/awards/attachments/` and set `"assets": { "certificate": "attachments/…", "photos": ["attachments/…png"] }` |
+| Add news | New folder `content/news/{year}-{alias}/` with `en.md` and `ko.md`; images in `website/assets/news/` |
+| Add academic service | Append to `content/academic-service/academic-service.json` |
+| Add a project | Append to `content/research/projects.json` (`category`: `research` or `additional`) |
+| Add teaching | Append to `content/home/teaching.json` |
+| Hide something from the CV | Set `"cv": { "include": false }` on the record |
+| Feature on Home | Publications: `"cv": { "featured": true }`; awards: `"featured": true`; news: `featured: true` |
+| Change menus | Edit `website/site.json` → `navigation` (`enabled`, `order`, `label`) |
 
-## Note
+Text fields that differ by language are objects such as `{ "en": "...", "ko": "..." }`.
+An empty or missing Korean value falls back to English.
 
-The site is not completely HTML-free. Jekyll still uses HTML templates in `_layouts` and `_includes`. However, day-to-day content updates can be handled through Markdown files such as `index.md`, `about.md`, `_news`, `_publications`, `_recognitions`, and `_posts`.
+File paths inside JSON (`pdf/…`, `attachments/…`) are relative to the folder of that JSON file.
+A path whose file has not been added yet is reported as a warning, and the website simply omits that link.
+
+After editing, run `npm run validate:data`. It reports schema errors, duplicate IDs,
+filename convention issues, broken links, and missing images with the file name.
+
+## URLs
+
+English pages are at `/`, `/research/`, `/publications/`, …; Korean pages are at
+`/ko/`, `/ko/research/`, …. The language switcher keeps the current page.
+
+## CV
+
+`generate_cv.py` reads the same JSON files and fills `cv/templates/cv.tex`, which keeps the
+layout of the original `seonyoung_full_cv/main.tex` (RenderCV style: `twocolentry`,
+`onecolentry`, `highlights`). Section order is the order of the placeholders in the template:
+
+| Placeholder | Source |
+|---|---|
+| `@@CONTACT@@` | `home/profile.json` (`affiliation`, `location`, `cv.email`, `cv.links`) |
+| `@@EDUCATION@@` | `home/education.json` (`gpa`, `coursework`, `highlights`) |
+| `@@EXPERIENCE@@` | `home/experience.json` (`advisor` or `location`, `highlights`) |
+| `@@RESEARCH_PROJECTS@@` / `@@ADDITIONAL_PROJECTS@@` | `research/projects.json` (`category`, `role`, `lead`, `highlights`) |
+| `@@PUBLICATIONS@@` | `publications/*.json` (`metrics.acceptance`, `metrics.impact`) |
+| `@@AWARDS@@` | `awards/*.json` (organization + description on the second line) |
+| `@@ACTIVITIES@@` | `academic-service/academic-service.json`, grouped by `scope` + `category` |
+| `@@TEACHING@@` | `home/teaching.json`, grouped by `role` |
+
+The English CV uses XCharter (the OpenType Charter) under XeLaTeX/Tectonic, and the original
+`charter` package under pdfLaTeX. The Korean CV adds `xetexko` with an installed Korean font.
+
+Commit the generated PDFs in `website/public/cv/`. The deploy workflow does not run LaTeX.
+
+## Deployment (GitHub Pages)
+
+`.github/workflows/deploy.yml` validates, builds, and publishes `website/dist/` on every push to `main`.
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+If the site is served from a sub-path (e.g. `https://user.github.io/homepage/`), set
+`base_path` in `website/site.json` to `"/homepage/"`.

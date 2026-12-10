@@ -1,0 +1,83 @@
+{
+  "$id": "projects.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Research / Projects (shown in the order listed)",
+  "type": "object",
+  "properties": {
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "research",
+              "additional"
+            ]
+          },
+          "title": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "start": {
+            "$ref": "common.schema.json#/definitions/yearMonth"
+          },
+          "end": {
+            "$ref": "common.schema.json#/definitions/nullableYearMonth"
+          },
+          "role": {
+            "$ref": "common.schema.json#/definitions/localizedOptional"
+          },
+          "lead": {
+            "type": "boolean"
+          },
+          "highlights": {
+            "$ref": "common.schema.json#/definitions/localizedList"
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "common.schema.json#/definitions/link"
+              },
+              "project": {
+                "$ref": "common.schema.json#/definitions/link"
+              },
+              "paper": {
+                "$ref": "common.schema.json#/definitions/link"
+              }
+            },
+            "additionalProperties": false
+          },
+          "image": {
+            "$ref": "common.schema.json#/definitions/assetPath"
+          },
+          "related_publications": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/definitions/id"
+            }
+          },
+          "cv": {
+            "$ref": "common.schema.json#/definitions/cvInclude"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "title",
+          "start",
+          "cv"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "projects"
+  ],
+  "additionalProperties": false
+}

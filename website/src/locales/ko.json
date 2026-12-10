@@ -1,0 +1,158 @@
+{
+  "a11y": {
+    "skip_to_content": "본문으로 건너뛰기",
+    "main_navigation": "주 메뉴",
+    "toggle_navigation": "메뉴 열기/닫기",
+    "language": "언어",
+    "profile_photo": "{name} 프로필 사진"
+  },
+  "pages": {
+    "home": {
+      "title": "소개",
+      "description": "프로필, 학력, 경력."
+    },
+    "research": {
+      "title": "연구",
+      "description": "연구 관심 분야와 연구 방향."
+    },
+    "publications": {
+      "title": "논문",
+      "description": "저널 및 학술대회 논문."
+    },
+    "awards": {
+      "title": "수상",
+      "description": "수상 내역."
+    },
+    "news": {
+      "title": "소식",
+      "description": "최근 소식과 활동."
+    },
+    "academic-service": {
+      "title": "학술 봉사",
+      "description": "연구 커뮤니티 기여 활동."
+    }
+  },
+  "home": {
+    "about": "소개",
+    "education": "학력",
+    "experience": "경력",
+    "selected_publications": "주요 논문",
+    "honors": "주요 수상",
+    "recent_news": "최근 소식",
+    "view_all": "전체 보기",
+    "advisor": "지도교수",
+    "present": "현재",
+    "expected": "예정",
+    "email": "이메일",
+    "location": "위치",
+    "teaching": "강의",
+    "gpa": "학점",
+    "coursework": "주요 수강 과목"
+  },
+  "cv": {
+    "download": "CV 다운로드",
+    "download_locale": "CV ({locale})"
+  },
+  "research": {
+    "interests": "연구 관심 분야",
+    "topics": "연구 주제",
+    "related_publications": "관련 논문",
+    "projects": "연구 프로젝트",
+    "additional_projects": "기타 프로젝트",
+    "code": "코드",
+    "project": "프로젝트",
+    "paper": "논문"
+  },
+  "publications": {
+    "journal": "저널 논문",
+    "conference": "학술대회 논문",
+    "first_author": "제1저자",
+    "corresponding_author": "교신저자",
+    "equal_contribution": "공동 제1저자",
+    "abstract": "초록",
+    "count": "논문 {count}편",
+    "status": {
+      "published": "게재",
+      "accepted": "게재 승인",
+      "to-appear": "게재 예정",
+      "in-press": "인쇄 중",
+      "under-review": "심사 중",
+      "preprint": "프리프린트"
+    },
+    "links": {
+      "paper": "논문",
+      "doi": "DOI",
+      "project": "프로젝트",
+      "code": "코드",
+      "slides": "슬라이드",
+      "video": "영상",
+      "arxiv": "arXiv",
+      "presentation": "발표 자료",
+      "pdf": "PDF"
+    },
+    "accept_rate": "채택률 {percent}% ({accepted}/{submitted})"
+  },
+  "filters": {
+    "label": "필터",
+    "year": "연도",
+    "scope": "구분",
+    "all": "전체",
+    "all_years": "전체 연도",
+    "no_results": "선택한 조건에 해당하는 항목이 없습니다."
+  },
+  "scope": {
+    "international": "국제",
+    "domestic": "국내"
+  },
+  "awards": {
+    "category": {
+      "research": "연구",
+      "paper": "논문",
+      "competition": "대회",
+      "scholarship": "장학",
+      "fellowship": "펠로우십",
+      "teaching": "교육",
+      "service": "봉사",
+      "other": "기타"
+    },
+    "links": {
+      "official": "공식 페이지",
+      "announcement": "발표 자료",
+      "certificate": "상장"
+    }
+  },
+  "news": {
+    "back": "소식 목록으로",
+    "read_more": "자세히 보기",
+    "links": "관련 링크",
+    "category": {
+      "research": "연구",
+      "publication": "논문",
+      "award": "수상",
+      "conference": "학회",
+      "activity": "활동"
+    }
+  },
+  "service": {
+    "empty": "아직 등록된 활동이 없습니다.",
+    "category": {
+      "conference-committee": "학술대회 위원회",
+      "program-committee": "프로그램 위원회",
+      "organizing-committee": "조직 위원회",
+      "journal-reviewer": "학술지 심사위원",
+      "conference-reviewer": "학술대회 심사위원",
+      "editorial-board": "편집 위원회",
+      "workshop-organizer": "워크숍 조직",
+      "community": "커뮤니티 활동",
+      "other": "기타 활동"
+    }
+  },
+  "common": {
+    "empty": "아직 표시할 내용이 없습니다.",
+    "featured": "주요"
+  },
+  "footer": {
+    "rights": "© {year} {name}",
+    "updated": "최종 업데이트 {date}"
+  }
+}

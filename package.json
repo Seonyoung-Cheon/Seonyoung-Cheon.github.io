@@ -1,0 +1,24 @@
+{
+  "name": "academic-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data-driven bilingual academic homepage and CV generator",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node website/scripts/dev-server.js",
+    "build": "node website/src/build.js",
+    "validate:data": "node website/scripts/validate.js",
+    "cv:en": "npm run validate:data && python3 cv/scripts/generate_cv.py --locale en",
+    "cv:ko": "npm run validate:data && python3 cv/scripts/generate_cv.py --locale ko",
+    "cv:all": "npm run validate:data && python3 cv/scripts/generate_cv.py --locale all",
+    "cv:tex": "npm run validate:data && python3 cv/scripts/generate_cv.py --locale all --no-compile"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "js-yaml": "^5.6.0",
+    "marked": "^18.4.1"
+  }
+}

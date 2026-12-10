@@ -1,0 +1,70 @@
+{
+  "$id": "experience.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Home / Experience",
+  "type": "object",
+  "properties": {
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "research",
+              "industry",
+              "internship",
+              "teaching",
+              "appointment",
+              "other"
+            ]
+          },
+          "position": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "organization": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "location": {
+            "$ref": "common.schema.json#/definitions/nullableLocalizedOptional"
+          },
+          "start": {
+            "$ref": "common.schema.json#/definitions/yearMonth"
+          },
+          "end": {
+            "$ref": "common.schema.json#/definitions/nullableYearMonth"
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/localizedOptional"
+          },
+          "cv": {
+            "$ref": "common.schema.json#/definitions/cvInclude"
+          },
+          "advisor": {
+            "$ref": "common.schema.json#/definitions/nullableLocalizedOptional"
+          },
+          "highlights": {
+            "$ref": "common.schema.json#/definitions/localizedList"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "position",
+          "organization",
+          "start",
+          "cv"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "experience"
+  ],
+  "additionalProperties": false
+}

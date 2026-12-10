@@ -1,0 +1,13 @@
+node_modules/
+website/dist/
+.DS_Store
+
+# LaTeX build artifacts (generated .tex files are kept)
+cv/generated/*.aux
+cv/generated/*.log
+cv/generated/*.out
+cv/generated/*.pdf
+cv/generated/*.fls
+cv/generated/*.fdb_latexmk
+cv/generated/*.xdv
+__pycache__/

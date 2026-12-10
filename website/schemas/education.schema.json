@@ -1,0 +1,72 @@
+{
+  "$id": "education.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Home / Education",
+  "type": "object",
+  "properties": {
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "degree": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "institution": {
+            "$ref": "common.schema.json#/definitions/localizedRequired"
+          },
+          "advisor": {
+            "$ref": "common.schema.json#/definitions/nullableLocalizedOptional"
+          },
+          "start": {
+            "$ref": "common.schema.json#/definitions/nullableYearMonth"
+          },
+          "end": {
+            "$ref": "common.schema.json#/definitions/nullableYearMonth"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "in-progress",
+              "expected"
+            ]
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/localizedOptional"
+          },
+          "cv": {
+            "$ref": "common.schema.json#/definitions/cvInclude"
+          },
+          "gpa": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coursework": {
+            "$ref": "common.schema.json#/definitions/localizedList"
+          },
+          "highlights": {
+            "$ref": "common.schema.json#/definitions/localizedList"
+          }
+        },
+        "required": [
+          "id",
+          "degree",
+          "institution",
+          "status",
+          "cv"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "education"
+  ],
+  "additionalProperties": false
+}

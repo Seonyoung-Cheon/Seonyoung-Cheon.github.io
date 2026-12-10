@@ -1,0 +1,38 @@
+{
+  "id": "yuha-pureun-scholarship-2017",
+  "scope": "domestic",
+  "featured": false,
+  "name": {
+    "en": "Scholarship Student",
+    "ko": ""
+  },
+  "organization": {
+    "en": "YUHA PUREUN foundation",
+    "ko": ""
+  },
+  "category": "scholarship",
+  "date": {
+    "year": 2017,
+    "month": 9
+  },
+  "end": {
+    "year": 2021,
+    "month": 6
+  },
+  "description": {
+    "en": "Full Scholarship for all 4 years",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

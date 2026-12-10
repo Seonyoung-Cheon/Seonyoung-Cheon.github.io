@@ -1,0 +1,76 @@
+{
+  "$id": "academic-service.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Academic Service",
+  "type": "object",
+  "properties": {
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/definitions/id"
+          },
+          "role": {
+            "$ref": "common.schema.json#/definitions/textOrLocalized"
+          },
+          "organization": {
+            "$ref": "common.schema.json#/definitions/textOrLocalized"
+          },
+          "year": {
+            "$ref": "common.schema.json#/definitions/year"
+          },
+          "start_date": {
+            "$ref": "common.schema.json#/definitions/nullableIsoDate"
+          },
+          "end_date": {
+            "$ref": "common.schema.json#/definitions/nullableIsoDate"
+          },
+          "scope": {
+            "$ref": "common.schema.json#/definitions/nullableScope"
+          },
+          "url": {
+            "$ref": "common.schema.json#/definitions/link"
+          },
+          "description": {
+            "$ref": "common.schema.json#/definitions/localizedOptional"
+          },
+          "cv": {
+            "$ref": "common.schema.json#/definitions/cvInclude"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "conference-committee",
+              "program-committee",
+              "organizing-committee",
+              "journal-reviewer",
+              "conference-reviewer",
+              "editorial-board",
+              "workshop-organizer",
+              "community",
+              "other"
+            ]
+          },
+          "month": {
+            "$ref": "common.schema.json#/definitions/month"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "role",
+          "organization",
+          "year",
+          "cv"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "activities"
+  ],
+  "additionalProperties": false
+}

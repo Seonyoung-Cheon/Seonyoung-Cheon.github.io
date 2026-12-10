@@ -1,0 +1,34 @@
+{
+  "id": "kiise-best-poster-silver-2025",
+  "scope": "domestic",
+  "featured": false,
+  "name": {
+    "en": "Best Poster Award: Silver Prize (ASPLOS'25 Paper)",
+    "ko": ""
+  },
+  "organization": {
+    "en": "KIISE Computer System Society Winter Workshop",
+    "ko": "한국정보과학회 컴퓨터시스템소사이어티 동계 워크샵"
+  },
+  "category": "paper",
+  "date": {
+    "year": 2025,
+    "month": 2
+  },
+  "description": {
+    "en": "",
+    "ko": ""
+  },
+  "rank": null,
+  "links": {
+    "official": "",
+    "announcement": ""
+  },
+  "assets": {
+    "certificate": "",
+    "photos": []
+  },
+  "cv": {
+    "include": true
+  }
+}

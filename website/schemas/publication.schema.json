@@ -1,0 +1,240 @@
+{
+  "$id": "publication.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Publication",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/definitions/id"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "journal",
+        "conference"
+      ],
+      "description": "Publication kind; all publication files live directly in content/publications/."
+    },
+    "scope": {
+      "$ref": "common.schema.json#/definitions/scope"
+    },
+    "title": {
+      "$ref": "common.schema.json#/definitions/localizedRequired"
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "author_roles": {
+      "type": "object",
+      "properties": {
+        "first_author": {
+          "type": "boolean"
+        },
+        "corresponding_author": {
+          "type": "boolean"
+        },
+        "equal_contribution": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "first_author",
+        "corresponding_author"
+      ],
+      "additionalProperties": false
+    },
+    "venue": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "full_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "full_name"
+      ],
+      "additionalProperties": false
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "$ref": "common.schema.json#/definitions/year"
+        },
+        "month": {
+          "$ref": "common.schema.json#/definitions/month"
+        },
+        "volume": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "issue": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "pages": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "published",
+            "accepted",
+            "to-appear",
+            "in-press",
+            "under-review",
+            "preprint"
+          ]
+        }
+      },
+      "required": [
+        "year",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "abstract": {
+      "$ref": "common.schema.json#/definitions/localizedOptional"
+    },
+    "keywords": {
+      "$ref": "common.schema.json#/definitions/localizedList"
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "paper": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "doi": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "project": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "code": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "slides": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "video": {
+          "$ref": "common.schema.json#/definitions/link"
+        },
+        "arxiv": {
+          "$ref": "common.schema.json#/definitions/link"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "pdf": {
+          "$ref": "common.schema.json#/definitions/contentFile",
+          "description": "Paper PDF, usually pdf/<same name as this file>.pdf"
+        },
+        "thumbnail": {
+          "$ref": "common.schema.json#/definitions/contentFile"
+        },
+        "presentation": {
+          "$ref": "common.schema.json#/definitions/contentFile"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cv": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "include"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "acceptance": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "submitted": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "percent": {
+              "description": "Shown as-is; computed from accepted/submitted when omitted.",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "accepted",
+            "submitted"
+          ],
+          "additionalProperties": false
+        },
+        "impact": {
+          "description": "Free text such as IF=8.2, Q1 (JCR 2023).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "scope",
+    "title",
+    "authors",
+    "author_roles",
+    "venue",
+    "publication",
+    "cv"
+  ],
+  "additionalProperties": false
+}
