@@ -16,9 +16,8 @@ import {
   PUBLIC_DIR,
   LAYOUT_DIR,
   DIST_DIR,
-  CONTENT_DIR,
-  CONTENT_FILE_EXTENSIONS,
   resolvePublicPath,
+  resolveContentFile,
 } from "./paths.js";
 
 export class BuildError extends Error {}
@@ -28,20 +27,32 @@ function copyDir(from, to) {
   fs.cpSync(from, to, { recursive: true, filter: (src) => path.basename(src) !== ".gitkeep" });
 }
 
-/** Copy PDFs/images kept in content/<section>/ (e.g. publications/pdf/) to /<section>/ on the site. */
-function copyContentFiles(outDir) {
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (CONTENT_FILE_EXTENSIONS.includes(path.extname(entry.name).toLowerCase())) {
-        const target = path.join(outDir, path.relative(CONTENT_DIR, full));
-        fs.mkdirSync(path.dirname(target), { recursive: true });
-        fs.copyFileSync(full, target);
-      }
-    }
-  };
-  if (fs.existsSync(CONTENT_DIR)) walk(CONTENT_DIR);
+/**
+ * Files kept next to content (paper PDFs, certificates, photos) that are referenced
+ * from JSON. Only these are published; unreferenced files in content/ stay private.
+ */
+function referencedContentFiles(content) {
+  const refs = [];
+  for (const pub of content.publications ?? []) {
+    const assets = pub.data?.assets ?? {};
+    for (const key of ["pdf", "thumbnail", "presentation"]) refs.push(["publications", assets[key]]);
+  }
+  for (const award of content.awards ?? []) {
+    const assets = award.data?.assets ?? {};
+    refs.push(["awards", assets.certificate]);
+    for (const photo of assets.photos ?? []) refs.push(["awards", photo]);
+  }
+  return refs
+    .map(([section, value]) => resolveContentFile(section, value))
+    .filter((r) => r && r.local && !r.invalid && fs.existsSync(r.file));
+}
+
+function copyContentFiles(content, outDir) {
+  for (const { url, file } of referencedContentFiles(content)) {
+    const target = path.join(outDir, ...url.split("/").filter(Boolean));
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(file, target);
+  }
 }
 
 function writeFile(file, contents) {
@@ -101,7 +112,7 @@ export async function build({ dev = false, outDir = DIST_DIR, log = console } = 
   fs.rmSync(outDir, { recursive: true, force: true });
   copyDir(PUBLIC_DIR, outDir);
   copyDir(ASSETS_DIR, path.join(outDir, "assets"));
-  copyContentFiles(outDir);
+  copyContentFiles(loaded.content, outDir);
   const css = bundleCss(site.layout ?? { template: "default", theme: "default" });
   writeFile(path.join(outDir, "assets", "css", "site.css"), css);
   // Content hashes appended to CSS/JS URLs so browsers fetch new versions after each deploy.

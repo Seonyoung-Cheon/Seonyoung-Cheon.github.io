@@ -11,3 +11,6 @@ cv/generated/*.fls
 cv/generated/*.fdb_latexmk
 cv/generated/*.xdv
 __pycache__/
+
+# Certificates containing personal data (e.g. student ID): kept locally, never published
+content/awards/attachments/2025-merit-paper-award-certificate.pdf

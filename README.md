@@ -72,6 +72,8 @@ An empty or missing Korean value falls back to English.
 
 File paths inside JSON (`pdf/…`, `attachments/…`) are relative to the folder of that JSON file.
 A path whose file has not been added yet is reported as a warning, and the website simply omits that link.
+Only files referenced from JSON are published; other files in `content/` (e.g. a certificate showing a
+student ID) stay off the website. To also keep such a file out of the public repository, list it in `.gitignore`.
 
 After editing, run `npm run validate:data`. It reports schema errors, duplicate IDs,
 filename convention issues, broken links, and missing images with the file name.

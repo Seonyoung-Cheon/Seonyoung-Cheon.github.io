@@ -164,7 +164,7 @@
       "id": "proj-nki-llama",
       "category": "additional",
       "title": {
-        "en": "Optimizing Neuron Kernel Inference Implementation of Llama 3.2",
+        "en": "Optimizing Neuron Kernel Interface Implementation of Llama 3.2",
         "ko": ""
       },
       "start": {

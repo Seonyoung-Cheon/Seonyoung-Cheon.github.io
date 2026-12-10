@@ -1,6 +1,6 @@
 import { html } from "../html.js";
 import { formatYearMonth } from "../i18n.js";
-import { pageHeader, emptyState, badge, section } from "../../layout/components/primitives.js";
+import { pageHeader, emptyState, section } from "../../layout/components/primitives.js";
 import { timeline } from "../../layout/components/timeline.js";
 
 const CATEGORY_ORDER = [
@@ -32,7 +32,6 @@ export default {
       subtitle: item.url
         ? html`<a href="${asset(item.url)}" target="_blank" rel="noopener noreferrer">${l(item.organization)}</a>`
         : l(item.organization),
-      badges: item.scope ? html`<div class="badges">${badge(t(`scope.${item.scope}`), item.scope)}</div>` : "",
       description: l(item.description) ? md.block(l(item.description)) : "",
     });
 
