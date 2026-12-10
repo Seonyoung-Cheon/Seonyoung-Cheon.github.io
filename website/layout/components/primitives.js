@@ -11,10 +11,11 @@ export function section({ id, title, action, body, className = "" }) {
 </section>`;
 }
 
-export function pageHeader({ title, description }) {
+export function pageHeader({ title, description, updated }) {
   return html`<header class="page-header">
   <h1>${title}</h1>
   ${description ? html`<p class="page-lede">${description}</p>` : ""}
+  ${updated ? html`<p class="page-updated">${updated}</p>` : ""}
 </header>`;
 }
 

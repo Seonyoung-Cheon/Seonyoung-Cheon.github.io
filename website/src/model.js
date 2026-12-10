@@ -55,6 +55,15 @@ export function buildModel({ site, content }) {
   const research = content.research?.research?.data ?? null;
   // Projects keep the order written in projects.json.
   const projects = content.research?.projects?.data?.projects ?? [];
+  const researchUpdated =
+    [
+      research?.last_updated,
+      content.research?.projects?.data?.last_updated,
+      ...projects.map((p) => p.last_updated),
+    ]
+      .filter(Boolean)
+      .sort()
+      .pop() ?? null;
 
   return {
     profile,
@@ -63,6 +72,7 @@ export function buildModel({ site, content }) {
     teaching,
     research,
     projects,
+    researchUpdated,
     publications,
     publicationsById: new Map(publications.map((p) => [p.id, p])),
     awards,

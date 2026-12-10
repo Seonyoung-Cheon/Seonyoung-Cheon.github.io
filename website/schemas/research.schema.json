@@ -60,6 +60,10 @@
     },
     "cv": {
       "$ref": "common.schema.json#/definitions/cvInclude"
+    },
+    "last_updated": {
+      "$ref": "common.schema.json#/definitions/nullableIsoDate",
+      "description": "Date this research information was last updated (YYYY-MM-DD)."
     }
   },
   "required": [

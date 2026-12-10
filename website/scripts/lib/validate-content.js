@@ -260,10 +260,18 @@ export function validateContent({ site, content, errors: loadErrors = [] }) {
     countTranslations(award.data);
   }
 
+  const today = new Date().toISOString().slice(0, 10);
+  function checkUpdated(file, field, value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
+    if (!validDate(value)) error(file, `${field}: "${value}" is not a real date`);
+    else if (value > today) warn(file, `${field}: "${value}" is in the future`);
+  }
+
   // ---- research --------------------------------------------------------
   const researchDir = content.research;
   const research = researchDir?.research;
   if (research && research.data !== undefined && schema("research", research.file, research.data)) {
+    checkUpdated(research.file, "last_updated", research.data.last_updated);
     research.data.interests.forEach((item) => registerId(research.file, item.id));
     (research.data.topics ?? []).forEach((topic, i) => {
       registerId(research.file, topic.id);
@@ -276,8 +284,10 @@ export function validateContent({ site, content, errors: loadErrors = [] }) {
   }
   const projects = researchDir?.projects;
   if (projects && schema("projects", projects.file, projects.data)) {
+    checkUpdated(projects.file, "last_updated", projects.data.last_updated);
     projects.data.projects.forEach((project, i) => {
       registerId(projects.file, project.id);
+      checkUpdated(projects.file, `/projects/${i}/last_updated`, project.last_updated);
       if (project.end && ymValue(project.end) < ymValue(project.start)) {
         error(projects.file, `/projects/${i}: end date is before start date`);
       }

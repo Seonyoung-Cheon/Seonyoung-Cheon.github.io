@@ -63,6 +63,10 @@
           },
           "cv": {
             "$ref": "common.schema.json#/definitions/cvInclude"
+          },
+          "last_updated": {
+            "$ref": "common.schema.json#/definitions/nullableIsoDate",
+            "description": "Optional per-project update date (YYYY-MM-DD)."
           }
         },
         "required": [
@@ -74,6 +78,10 @@
         ],
         "additionalProperties": false
       }
+    },
+    "last_updated": {
+      "$ref": "common.schema.json#/definitions/nullableIsoDate",
+      "description": "Date the project list was last updated (YYYY-MM-DD)."
     }
   },
   "required": [

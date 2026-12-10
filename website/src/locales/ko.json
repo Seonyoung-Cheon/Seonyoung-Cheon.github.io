@@ -61,7 +61,9 @@
     "additional_projects": "기타 프로젝트",
     "code": "코드",
     "project": "프로젝트",
-    "paper": "논문"
+    "paper": "논문",
+    "last_updated": "최종 업데이트 {date}",
+    "project_updated": "{date} 업데이트"
   },
   "publications": {
     "journal": "저널 논문",

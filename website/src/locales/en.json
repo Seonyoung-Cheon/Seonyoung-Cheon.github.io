@@ -61,7 +61,9 @@
     "additional_projects": "Additional Projects",
     "code": "Code",
     "project": "Project",
-    "paper": "Paper"
+    "paper": "Paper",
+    "last_updated": "Last updated {date}",
+    "project_updated": "Updated {date}"
   },
   "publications": {
     "journal": "Journal Publications",

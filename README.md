@@ -61,6 +61,7 @@ cv/
 | Add news | New folder `content/news/{year}-{alias}/` with `en.md` and `ko.md`; images in `website/assets/news/` |
 | Add academic service | Append to `content/academic-service/academic-service.json` |
 | Add a project | Append to `content/research/projects.json` (`category`: `research` or `additional`) |
+| Research update date | Set `"last_updated": "YYYY-MM-DD"` in `research.json` / `projects.json` (or on a single project); the Research page shows the newest one |
 | Add teaching | Append to `content/home/teaching.json` |
 | Hide something from the CV | Set `"cv": { "include": false }` on the record |
 | Feature on Home | Publications: `"cv": { "featured": true }`; awards: `"featured": true`; news: `featured: true` |

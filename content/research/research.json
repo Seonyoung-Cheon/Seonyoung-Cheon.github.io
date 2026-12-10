@@ -1,4 +1,5 @@
 {
+  "last_updated": "2026-12-10",
   "overview": {
     "en": "My research builds compilers that make privacy-preserving computation practical. Most of my work targets fully homomorphic encryption (FHE): deciding automatically where to bootstrap and how to manage scales so that encrypted ML/DL programs run fast and accurately without manual tuning. I also work on high-level synthesis for irregular nested loops and on CPU–GPU unified memory.",
     "ko": "프라이버시 보존 연산을 실용적으로 만드는 컴파일러를 연구합니다. 주로 완전 동형암호(FHE)를 다루며, 암호화된 ML/DL 프로그램이 수동 튜닝 없이 빠르고 정확하게 동작하도록 부트스트래핑 위치와 스케일 관리를 자동으로 결정하는 기법을 개발합니다. 또한 불규칙한 중첩 루프를 위한 상위 수준 합성(HLS)과 CPU–GPU 통합 메모리를 연구합니다."

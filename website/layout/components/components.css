@@ -740,3 +740,11 @@
     grid-column: 1;
   }
 }
+
+/* Update dates ------------------------------------------------------------ */
+.page-updated,
+.project-updated {
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}

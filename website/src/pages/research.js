@@ -1,4 +1,5 @@
 import { html, raw } from "../html.js";
+import { formatIsoDate } from "../i18n.js";
 import { pageHeader, section, tagList, emptyState } from "../../layout/components/primitives.js";
 import { projectItem } from "../../layout/components/project.js";
 
@@ -45,7 +46,13 @@ export default {
     };
 
     const body = html`
-${pageHeader({ title: t("pages.research.title"), description: t("pages.research.description") })}
+${pageHeader({
+  title: t("pages.research.title"),
+  description: t("pages.research.description"),
+  updated: model.researchUpdated
+    ? t("research.last_updated", { date: formatIsoDate(model.researchUpdated, ctx.locale) })
+    : null,
+})}
 ${research
   ? html`<div class="research-overview prose">${raw(md.block(l(research.overview)))}</div>
 ${interests.length ? section({ id: "interests", title: t("research.interests"), body: tagList(interests) }) : ""}

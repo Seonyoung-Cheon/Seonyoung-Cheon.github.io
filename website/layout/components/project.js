@@ -1,5 +1,5 @@
 import { html } from "../../src/html.js";
-import { formatPeriod } from "../../src/i18n.js";
+import { formatPeriod, formatIsoDate } from "../../src/i18n.js";
 import { badge, bulletList, linkList } from "./primitives.js";
 
 export function projectItem(ctx, project) {
@@ -13,6 +13,9 @@ export function projectItem(ctx, project) {
   <div class="project-body">
     <h3 class="project-title">${l(project.title)}</h3>
     ${role ? html`<div class="badges">${badge(role, project.lead ? "featured" : "")}</div>` : ""}
+    ${project.last_updated
+      ? html`<p class="project-updated">${t("research.project_updated", { date: formatIsoDate(project.last_updated, locale) })}</p>`
+      : ""}
     ${bulletList(highlights)}
     ${linkList([
       { label: t("research.code"), href: links.code ? asset(links.code) : null },
