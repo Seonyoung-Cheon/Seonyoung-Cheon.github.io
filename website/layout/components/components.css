@@ -223,13 +223,6 @@ img.profile-photo {
   font-size: 1.02rem;
 }
 
-.cv-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-5);
-}
-
 /* Timeline (education, experience, service) ------------------------------ */
 .timeline {
   margin: 0;

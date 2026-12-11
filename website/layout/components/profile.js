@@ -12,21 +12,10 @@ const LINK_LABELS = {
   homepage: "Website",
 };
 
-const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+/** Short labels for the CV PDF links shown next to GitHub etc. */
+const CV_LABELS = { en: "CV(Eng)", ko: "CV(Kor)" };
 
-export function cvButtons(ctx) {
-  const { t, cvFiles, locale, site } = ctx;
-  const available = Object.entries(cvFiles);
-  if (available.length === 0) return "";
-  // Current language first, then the rest.
-  available.sort(([a], [b]) => (a === locale ? -1 : b === locale ? 1 : 0));
-  return html`<div class="cv-buttons">${available.map(
-    ([cvLocale, href], i) =>
-      html`<a class="button${i === 0 ? "" : " button-secondary"}" href="${href}" target="_blank" rel="noopener">${
-        available.length === 1 ? t("cv.download") : t("cv.download_locale", { locale: site.locale_names?.[cvLocale] ?? cvLocale })
-      }</a>`
-  )}</div>`;
-}
+const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 /** One-line education / experience summary shown inside the Home introduction. */
 function briefList(title, items) {
@@ -58,7 +47,7 @@ export function profileBrief(ctx) {
 }
 
 export function profileHero(ctx) {
-  const { model, l, t, asset, md } = ctx;
+  const { model, l, t, asset, md, cvFiles } = ctx;
   const profile = model.profile;
   const name = l(profile.name);
   const image = profile.image ? asset(profile.image) : null;
@@ -66,6 +55,9 @@ export function profileHero(ctx) {
   const links = Object.entries(profile.links ?? {})
     .filter(([, href]) => href)
     .map(([key, href]) => ({ label: LINK_LABELS[key] ?? key, href: asset(href) }));
+  for (const [cvLocale, href] of Object.entries(cvFiles)) {
+    links.push({ label: CV_LABELS[cvLocale] ?? `CV(${cvLocale})`, href });
+  }
 
   return html`<section class="profile" aria-labelledby="profile-name">
   <div class="profile-media">
@@ -86,7 +78,6 @@ export function profileHero(ctx) {
       ${location ? html`<div><dt>${t("home.location")}</dt><dd>${location}</dd></div>` : ""}
     </dl>
     ${linkList(links)}
-    ${cvButtons(ctx)}
     <div class="profile-bio prose">${raw(md.block(l(profile.biography)))}</div>
   </div>
   <div class="profile-details">
