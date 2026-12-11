@@ -1,6 +1,34 @@
 {
   "experience": [
     {
+      "id": "exp-postdoctoral-researcher",
+      "type": "research",
+      "position": {
+        "en": "Postdoctoral Researcher",
+        "ko": "박사후연구원"
+      },
+      "organization": {
+        "en": "Compiler Optimization Research Lab",
+        "ko": ""
+      },
+      "advisor": null,
+      "location": null,
+      "start": {
+        "year": 2026,
+        "month": 9
+      },
+      "end": null,
+      "highlights": {
+        "en": [
+          "Compiler support for fully homomorphic encryption (FHE).",
+          "Recent interests: post-quantum cryptography systems and zero-knowledge proofs."
+        ]
+      },
+      "cv": {
+        "include": true
+      }
+    },
+    {
       "id": "exp-graduate-researcher",
       "type": "research",
       "position": {

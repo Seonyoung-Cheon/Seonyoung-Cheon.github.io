@@ -66,7 +66,6 @@ export function profileHero(ctx) {
   const links = Object.entries(profile.links ?? {})
     .filter(([, href]) => href)
     .map(([key, href]) => ({ label: LINK_LABELS[key] ?? key, href: asset(href) }));
-  const interests = (model.research?.interests ?? []).map((i) => l(i.name));
 
   return html`<section class="profile" aria-labelledby="profile-name">
   <div class="profile-media">
@@ -87,12 +86,11 @@ export function profileHero(ctx) {
       ${location ? html`<div><dt>${t("home.location")}</dt><dd>${location}</dd></div>` : ""}
     </dl>
     ${linkList(links)}
-    <div class="profile-bio prose">${raw(md.block(l(profile.biography)))}</div>
-    ${interests.length
-      ? html`<ul class="tag-list" aria-label="${t("research.interests")}">${interests.map((i) => html`<li>${i}</li>`)}</ul>`
-      : ""}
-    ${profileBrief(ctx)}
     ${cvButtons(ctx)}
+    <div class="profile-bio prose">${raw(md.block(l(profile.biography)))}</div>
+  </div>
+  <div class="profile-details">
+    ${profileBrief(ctx)}
   </div>
 </section>`;
 }

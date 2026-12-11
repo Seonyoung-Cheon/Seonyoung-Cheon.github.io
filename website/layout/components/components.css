@@ -356,12 +356,15 @@ img.profile-photo {
   color: var(--color-muted);
 }
 
+/* Own name in author lists: light-yellow highlighter, normal weight. */
 .author-self {
-  color: var(--color-text);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  padding: 0 0.15em;
+  border-radius: 2px;
+  background: #fff3a8;
+  color: inherit;
+  font-weight: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .venue-abbr {
@@ -792,6 +795,15 @@ img.profile-photo {
 }
 
 /* Home introduction: brief education / experience ------------------------- */
+/* Full-width row under the photo + bio, left-aligned with the photo. */
+.profile-details {
+  grid-column: 1 / -1;
+}
+
+.profile-details > :first-child {
+  margin-top: 0;
+}
+
 .profile-brief {
   margin-top: var(--space-5);
 }

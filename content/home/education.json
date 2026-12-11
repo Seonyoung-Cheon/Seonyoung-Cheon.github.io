@@ -3,8 +3,8 @@
     {
       "id": "edu-ms-phd",
       "degree": {
-        "en": "Integrated M.S./Ph.D. in Electrical and Electronic Engineering",
-        "ko": "전기전자공학 석박사통합과정"
+        "en": "Ph.D. in Electrical and Electronic Engineering",
+        "ko": "전기전자공학 박사"
       },
       "institution": {
         "en": "Yonsei University",
@@ -22,7 +22,7 @@
         "year": 2026,
         "month": 8
       },
-      "status": "expected",
+      "status": "completed",
       "gpa": "4.16/4.3",
       "coursework": {
         "en": [

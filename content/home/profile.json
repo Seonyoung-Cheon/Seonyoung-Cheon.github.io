@@ -9,8 +9,8 @@
     "S. Cheon"
   ],
   "title": {
-    "en": "Integrated M.S./Ph.D. Student",
-    "ko": "석박사통합과정"
+    "en": "Postdoctoral Researcher",
+    "ko": "박사후연구원"
   },
   "affiliation": {
     "en": "Yonsei University",
@@ -23,8 +23,8 @@
   "email": "{firstname}.{lastname}@gmail.com",
   "image": "/assets/images/seonyoung-photo.jpg",
   "biography": {
-    "en": "I am an integrated M.S./Ph.D. student in Electrical and Electronic Engineering at Yonsei University, advised by Prof. Hanjun Kim in the Compiler Optimization Research Lab.\n\nI build compilers that make privacy-preserving machine learning with fully homomorphic encryption (FHE) practical, automating bootstrapping placement and scale management. I also work on high-level synthesis and CPU–GPU unified memory. My work has appeared at ASPLOS, USENIX Security, and CGO.",
-    "ko": "연세대학교 전기전자공학과 석박사통합과정 학생으로, 컴파일러 최적화 연구실에서 김한준 교수님의 지도를 받고 있습니다.\n\n완전 동형암호(FHE)를 이용한 프라이버시 보존 머신러닝을 실용적으로 만드는 컴파일러를 연구하며, 부트스트래핑 배치와 스케일 관리를 자동화합니다. 또한 상위 수준 합성(HLS)과 CPU–GPU 통합 메모리를 연구하고 있습니다. 연구 결과를 ASPLOS, USENIX Security, CGO에 발표했습니다."
+    "en": "I am a postdoctoral researcher in the Department of Electrical and Electronic Engineering at Yonsei University, South Korea, where I received my Ph.D. in 2026. My research focuses on compiler support for Fully Homomorphic Encryption (FHE). My broader research interests include compilers, runtime systems, and program verification, with recent interests in post-quantum cryptography systems and zero-knowledge proofs.",
+    "ko": "연세대학교 전기전자공학과 박사후연구원이며, 같은 학과에서 2026년에 박사 학위를 받았습니다. 완전 동형암호(FHE)를 위한 컴파일러 지원을 중점적으로 연구하고 있습니다. 더 넓게는 컴파일러, 런타임 시스템, 프로그램 검증에 관심이 있으며, 최근에는 양자내성암호 시스템과 영지식 증명에도 관심을 두고 있습니다."
   },
   "links": {
     "github": "https://github.com/Seonyoung-Cheon",

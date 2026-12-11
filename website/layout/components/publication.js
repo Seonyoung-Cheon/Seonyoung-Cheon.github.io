@@ -10,7 +10,7 @@ function isOwner(ctx, author) {
 function authorLine(ctx, pub) {
   return raw(
     pub.authors
-      .map((author) => (isOwner(ctx, author) ? `<strong class="author-self">${escapeHtml(author)}</strong>` : escapeHtml(author)))
+      .map((author) => (isOwner(ctx, author) ? `<mark class="author-self">${escapeHtml(author)}</mark>` : escapeHtml(author)))
       .join(", ")
   );
 }
