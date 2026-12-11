@@ -26,7 +26,7 @@ ${html`<html lang="${locale}">
   <link rel="alternate" hreflang="x-default" href="${absolute(pageUrl(path, ctx.defaultLocale))}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tinos:ital@1&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
   <link rel="stylesheet" href="${asset(`/assets/css/site.css?v=${versions.css ?? "0"}`)}" />
   <script>document.documentElement.classList.add("js");</script>
 </head>

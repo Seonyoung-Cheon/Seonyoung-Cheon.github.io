@@ -17,7 +17,10 @@
   --color-domestic-soft: #fbf1e6;
   --color-focus: #f2a900;
 
-  --font-sans: "Inter", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  /* Body text: Barlow (free web font); Hangul falls back to Noto Sans KR. */
+  --font-sans: "Barlow", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  /* Name on Home: Times New Roman italic (Tinos is its metric-compatible free clone). */
+  --font-name: "Times New Roman", Times, "Tinos", "Liberation Serif", serif;
   --font-size-base: 1rem;
   --line-height: 1.65;
 

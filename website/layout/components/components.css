@@ -835,3 +835,12 @@ img.profile-photo {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* Name on Home ------------------------------------------------------------ */
+.profile-name {
+  font-family: var(--font-name);
+  font-size: clamp(2.3rem, 5vw, 3.1rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
