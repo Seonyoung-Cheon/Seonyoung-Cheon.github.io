@@ -481,7 +481,7 @@ img.profile-photo {
 
 .award {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr);
   gap: var(--space-5);
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--color-line);
@@ -495,6 +495,7 @@ img.profile-photo {
   color: var(--color-muted);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .award-rank {
@@ -514,7 +515,6 @@ img.profile-photo {
 
 /* Research --------------------------------------------------------------- */
 .research-overview {
-  max-width: 46rem;
   margin-bottom: var(--space-7);
   font-size: 1.05rem;
 }
