@@ -1,4 +1,4 @@
-/** Notebook chrome: flag-tab navigation, page heading fields (NO. / DATE.), footer. */
+/** Notebook chrome: index-tab navigation, page heading, footer. */
 import { html } from "../../src/html.js";
 import { linkList } from "./primitives.js";
 import { profileBrief, profileLinks, emailText } from "./profile.js";
@@ -16,12 +16,9 @@ export function flagTabs(ctx, { currentId }) {
 </nav>`;
 }
 
-/** Top of the page: name on the left; language switch and NO. / DATE. fields on the right. */
+/** Top of the page: name on the left, language switch on the right. */
 export function noteHead(ctx, { currentId, path }) {
-  const { navigation, l, t, pageUrl, locales, locale, site, model, buildDate } = ctx;
-  const index = navigation.findIndex((item) => item.id === currentId);
-  const no = index >= 0 ? String(index + 1).padStart(2, "0") : "";
-  const date = `${buildDate.slice(0, 10).replaceAll("-", ". ")}.`;
+  const { l, t, pageUrl, locales, locale, site, model } = ctx;
   return html`<header class="note-head">
   <a class="note-brand" href="${pageUrl("/")}">${l(model.profile?.name)}</a>
   <div class="note-meta">
@@ -32,10 +29,6 @@ export function noteHead(ctx, { currentId, path }) {
           }>${site.locale_names?.[target] ?? target.toUpperCase()}</a></li>`
         )}</ul>`
       : ""}
-    <dl class="note-fields">
-      <div><dt>NO.</dt><dd>${no}</dd></div>
-      <div><dt>DATE.</dt><dd><time datetime="${buildDate.slice(0, 10)}">${date}</time></dd></div>
-    </dl>
   </div>
 </header>`;
 }

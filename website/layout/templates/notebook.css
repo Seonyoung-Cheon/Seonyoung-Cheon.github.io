@@ -72,7 +72,7 @@ body.desk {
   box-shadow: 0 18px 40px rgba(30, 26, 18, 0.32), 0 3px 8px rgba(30, 26, 18, 0.2);
 }
 
-/* Heading area: name on the left, language + NO./DATE. fields on the right. */
+/* Heading area: name on the left, language switch on the right. */
 .note-head {
   display: flex;
   align-items: flex-end;
@@ -93,8 +93,7 @@ body.desk {
   text-decoration: none;
 }
 
-body[data-page="home"] .note-brand,
-body[data-page="home"] .note-fields {
+body[data-page="home"] .note-brand {
   visibility: hidden; /* the first page shows the name itself */
 }
 
@@ -122,36 +121,6 @@ body[data-page="home"] .note-fields {
 .note-lang a[aria-current="true"] {
   color: var(--color-text);
   background: linear-gradient(transparent 55%, var(--color-accent-soft) 55%);
-}
-
-.note-fields {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  color: #6b717b;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-.note-fields div {
-  display: flex;
-  gap: var(--space-2);
-  align-items: baseline;
-  min-width: 13.5rem;
-  border-bottom: 1px solid #9aa1ab;
-}
-
-.note-fields dt {
-  min-width: 3rem;
-}
-
-.note-fields dd {
-  margin: 0;
-  color: var(--color-text);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
 }
 
 /* Ruled body: one faint line every --rule, starting below the heading area. */
@@ -664,11 +633,9 @@ body[data-page="home"] .note-head {
 
   .note-lang {
     justify-content: flex-end;
+    margin: 0;
   }
 
-  .note-fields div {
-    min-width: 0;
-  }
 
   .note-body .front-plate {
     display: grid;
