@@ -36,9 +36,10 @@ website/
 │   ├── pages/               one module per menu
 │   └── locales/             UI strings (en.json, ko.json)
 ├── layout/
-│   ├── templates/           page frame (default.js + default.css)
+│   ├── templates/           page frames: notebook (active) and default; each .js + .css
 │   ├── components/          reusable blocks (publication, award, timeline, …)
-│   └── themes/              colors, fonts, spacing (default.css)
+│   └── themes/              colors, fonts, spacing (notebook.css, default.css)
+│                            switch with site.json → layout: {template, theme}
 ├── schemas/                 JSON Schemas for every content type
 ├── scripts/                 validate.js, dev-server.js
 ├── assets/                  images → served at /assets/…

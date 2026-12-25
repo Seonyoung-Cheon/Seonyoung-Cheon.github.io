@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Template: notebook — a spiral-bound ruled notebook page on a desk.
+   The menu is a column of index flag stickers on the right edge of the page
+   (top edge on narrower screens).
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+body.desk {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    var(--color-bg);
+}
+
+/* Notebook + page ------------------------------------------------------------ */
+.notebook {
+  --tab-width: 10.5rem;
+  --tab-overlap: 1.5rem;
+  --spiral-width: 3.5rem;
+  position: relative;
+  width: min(100% - var(--tab-width) - 3rem, 66rem);
+  margin: 2.5rem auto 3.5rem;
+  /* Shift left so page + tabs are centred together. */
+  left: calc((var(--tab-overlap) - var(--tab-width)) / 2);
+}
+
+.paper {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 6rem);
+  padding: 2.25rem 3.25rem 1.5rem 4.5rem;
+  border-radius: 3px 10px 10px 3px;
+  background: var(--color-paper);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.06),
+    0 10px 30px rgba(40, 36, 28, 0.14),
+    /* page block edge peeking out behind */
+    6px 6px 0 -1px #f3f1ec,
+    6px 6px 0 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Spiral binding: punched holes + wire rings, drawn with one repeating SVG. */
+.spiral {
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: calc(var(--spiral-width) / -2);
+  width: var(--spiral-width);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40' viewBox='0 0 56 40'%3E%3Ccircle cx='40' cy='20' r='4.6' fill='%23555a62' fill-opacity='.5'/%3E%3Cpath d='M40 16C20 6 2 10 6 20c3 8 20 8 34 4' fill='none' stroke='%23a3a9b2' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M40 16C20 6 2 10 6 20c3 8 20 8 34 4' fill='none' stroke='%23f1f3f5' stroke-width='1.5' stroke-linecap='round' transform='translate(0 -.8)'/%3E%3C/svg%3E")
+    repeat-y center top / 100% 2.5rem;
+}
+
+/* Heading area: name on the left, language + NO./DATE. fields on the right. */
+.note-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1.5px solid #9aa1ab;
+}
+
+.note-brand {
+  color: var(--color-text);
+  font-family: var(--font-name);
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+.note-brand:hover {
+  text-decoration: none;
+}
+
+body[data-page="home"] .note-brand {
+  visibility: hidden; /* the big name is already on the page */
+}
+
+.note-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.note-lang {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.note-lang a {
+  color: var(--color-muted);
+}
+
+.note-lang a[aria-current="true"] {
+  color: var(--color-text);
+  background: linear-gradient(transparent 55%, #fff1a1 55%);
+}
+
+.note-fields {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  color: #6b717b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.note-fields div {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  min-width: 13.5rem;
+  border-bottom: 1px solid #9aa1ab;
+}
+
+.note-fields dt {
+  min-width: 3rem;
+}
+
+.note-fields dd {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Ruled body: one faint line every --rule, starting below the heading area. */
+.note-body {
+  display: block;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-7);
+  background-image: linear-gradient(to bottom, transparent calc(var(--rule) - 1px), var(--color-rule) calc(var(--rule) - 1px));
+  background-size: 100% var(--rule);
+}
+
+.note-body:focus {
+  outline: none;
+}
+
+.note-foot {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.note-foot p {
+  margin: 0;
+}
+
+/* Index flag stickers -------------------------------------------------------- */
+.flag-tabs {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--tab-overlap));
+  z-index: 2;
+  width: var(--tab-width);
+}
+
+.flag-tabs ul {
+  position: sticky;
+  top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 7.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flag {
+  --flag: #ffd75e;
+}
+
+.flag-1 { --flag: #ffd75e; }
+.flag-2 { --flag: #ff9fb3; }
+.flag-3 { --flag: #8fcfff; }
+.flag-4 { --flag: #9fe0a0; }
+.flag-5 { --flag: #c7b5ff; }
+.flag-6 { --flag: #ffb780; }
+
+/* Film-type index flag: translucent stem stuck on the page, solid coloured tip. */
+.flag a {
+  position: relative;
+  display: block;
+  width: calc(var(--tab-width) - 1rem);
+  padding: 0.42rem 0.8rem 0.42rem calc(var(--tab-overlap) + 0.7rem);
+  border-radius: 2px 7px 7px 2px;
+  background:
+    linear-gradient(to right,
+      color-mix(in srgb, var(--flag) 38%, transparent) 0 var(--tab-overlap),
+      var(--flag) var(--tab-overlap));
+  box-shadow: 1px 2px 3px rgba(40, 36, 28, 0.14);
+  color: #2b2e35;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translateX(-0.6rem);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.flag a:hover {
+  text-decoration: none;
+  transform: translateX(0);
+}
+
+.flag a[aria-current="page"] {
+  width: var(--tab-width);
+  font-weight: 700;
+  transform: translateX(0.35rem);
+  box-shadow: 2px 3px 6px rgba(40, 36, 28, 0.22);
+}
+
+/* Page headings and sections on paper --------------------------------------- */
+.page-header {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 0;
+}
+
+.page-header h1 {
+  display: inline;
+  padding: 0 0.12em;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--page-flag, #ffd75e) 55%, transparent) 62%);
+}
+
+.section + .section {
+  margin-top: var(--space-7);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1.5px solid var(--color-text);
+}
+
+.section-action {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Highlighter colour of the page title follows the page's flag colour. */
+body[data-page="home"] { --page-flag: #ffd75e; }
+body[data-page="research"] { --page-flag: #ff9fb3; }
+body[data-page="publications"] { --page-flag: #8fcfff; }
+body[data-page="awards"] { --page-flag: #9fe0a0; }
+body[data-page="news"] { --page-flag: #c7b5ff; }
+body[data-page="academic-service"] { --page-flag: #ffb780; }
+
+/* Shared components, adapted to paper. */
+.notebook .filter-bar {
+  border: 1px dashed #b9bfc8;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.notebook .profile-media {
+  position: relative;
+}
+
+/* Profile photo taped onto the page. */
+.notebook img.profile-photo {
+  padding: 8px 8px 10px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(40, 36, 28, 0.18);
+  transform: rotate(-1.6deg);
+}
+
+.notebook .profile-media::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 1;
+  width: 92px;
+  height: 26px;
+  background: rgba(255, 236, 160, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+/* Responsive ------------------------------------------------------------------ */
+/* Not enough room on the right: flags stand on the top edge of the page. */
+@media (max-width: 1180px) {
+  .notebook {
+    --tab-overlap: 0.6rem;
+    width: min(100% - 4.5rem, 66rem);
+    left: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .flag-tabs {
+    position: static;
+    width: auto;
+    padding-left: 2.25rem;
+  }
+
+  .flag-tabs ul {
+    position: static;
+    flex-direction: row;
+    gap: 0.35rem;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .flag a {
+    width: auto;
+    padding: 0.5rem 0.85rem calc(0.45rem + var(--tab-overlap));
+    border-radius: 7px 7px 0 0;
+    background:
+      linear-gradient(to top,
+        color-mix(in srgb, var(--flag) 38%, transparent) 0 var(--tab-overlap),
+        var(--flag) var(--tab-overlap));
+    transform: translateY(0.45rem);
+  }
+
+  .flag a:hover {
+    transform: translateY(0.15rem);
+  }
+
+  .flag a[aria-current="page"] {
+    width: auto;
+    transform: translateY(-0.1rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .notebook {
+    --spiral-width: 2.6rem;
+    width: calc(100% - 2.5rem);
+    left: 0.6rem;
+  }
+
+  .flag-tabs {
+    padding-left: 1.25rem;
+  }
+
+  .flag a {
+    padding-inline: 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .paper {
+    padding: 1.25rem 1.1rem 1rem 2.1rem;
+  }
+
+  .spiral {
+    background-size: 100% 2rem;
+  }
+
+  .notebook .profile-media {
+    width: fit-content;
+  }
+
+  .note-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .note-meta {
+    align-items: stretch;
+  }
+
+  .note-lang {
+    justify-content: flex-end;
+  }
+
+  .note-fields div {
+    min-width: 0;
+  }
+
+  body[data-page="home"] .note-brand {
+    display: none;
+  }
+}

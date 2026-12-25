@@ -22,16 +22,16 @@
   /* Name on Home: Times New Roman italic (Tinos is its metric-compatible free clone). */
   --font-name: "Times New Roman", Times, "Tinos", "Liberation Serif", serif;
   --font-size-base: 1rem;
-  --line-height: 1.65;
+  --line-height: 1.5;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
+  --space-3: 0.625rem;
+  --space-4: 0.875rem;
+  --space-5: 1.25rem;
+  --space-6: 1.75rem;
+  --space-7: 2.5rem;
+  --space-8: 3.25rem;
 
   --radius: 10px;
   --radius-pill: 999px;
@@ -85,7 +85,7 @@ h3 {
 }
 
 p {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-2);
 }
 
 a {

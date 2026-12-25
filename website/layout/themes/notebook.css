@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Theme: notebook — paper, ink, and desk colors; base typography.
+   Change colors, fonts, and spacing here without touching components.
+   ========================================================================== */
+:root {
+  --color-bg: #e7e4de; /* desk */
+  --color-paper: #fdfdfb;
+  --color-rule: #d5dae1; /* ruled lines */
+  --color-ring: #c9ced6;
+  --color-surface: rgba(27, 31, 39, 0.035);
+  --color-text: #23262d;
+  --color-muted: #5b6474;
+  --color-line: #dfe3e8;
+  --color-primary: #2a4a9a; /* blue ink */
+  --color-primary-strong: #163b80;
+  --color-primary-soft: #eaf0fb;
+  --color-international: #1f4fa8;
+  --color-international-soft: #eaf0fb;
+  --color-domestic: #8a4b0f;
+  --color-domestic-soft: #fbf1e6;
+  --color-focus: #f2a900;
+
+  /* Body text: Barlow (free web font); Hangul falls back to Noto Sans KR. */
+  --font-sans: "Barlow", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  /* Name on Home: Times New Roman italic (Tinos is its metric-compatible free clone). */
+  --font-name: "Times New Roman", Times, "Tinos", "Liberation Serif", serif;
+  --font-size-base: 1rem;
+  --line-height: 1.5;
+  /* Ruled-line pitch: equals one line of body text (1rem × 1.5). */
+  --rule: 1.5rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.625rem;
+  --space-4: 0.875rem;
+  --space-5: 1.25rem;
+  --space-6: 1.75rem;
+  --space-7: 2.5rem;
+  --space-8: 3.25rem;
+
+  --radius: 10px;
+  --radius-pill: 999px;
+  --max-width: 1040px;
+  --header-height: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* The hidden attribute must win over component display rules (used by filters). */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

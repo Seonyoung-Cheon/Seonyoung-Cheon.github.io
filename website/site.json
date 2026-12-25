@@ -11,8 +11,8 @@
   "site_url": "",
   "base_path": "/",
   "layout": {
-    "template": "default",
-    "theme": "default"
+    "template": "notebook",
+    "theme": "notebook"
   },
   "home": {
     "news_limit": 3
