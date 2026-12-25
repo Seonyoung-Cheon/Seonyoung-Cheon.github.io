@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Template: notebook — a spiral-bound ruled notebook page on a desk.
-   The menu is a column of index flag stickers on the right edge of the page
-   (top edge on narrower screens).
+   Template: notebook — an open hardcover diary with ruled pages on a desk.
+   Ribbon bookmark, page block, and the menu as index tabs on the right edge
+   of the page (top edge on narrower screens). Home is the first page.
    ========================================================================== */
 .skip-link {
   position: absolute;
@@ -29,7 +29,7 @@ body.desk {
 .notebook {
   --tab-width: 10.5rem;
   --tab-overlap: 1.5rem;
-  --spiral-width: 4rem;
+  --cover: 0.85rem;
   position: relative;
   width: min(100% - var(--tab-width) - 3rem, 66rem);
   margin: 2.5rem auto 3.5rem;
@@ -42,25 +42,48 @@ body.desk {
   z-index: 1;
   min-height: calc(100vh - 6rem);
   padding: 2.25rem 3.25rem 1.5rem 4.75rem;
-  border-radius: 3px 10px 10px 3px;
-  background: var(--color-paper);
+  border-radius: 2px 6px 6px 2px;
+  background:
+    /* gutter: the page curves into the binding on the left */
+    linear-gradient(to right, rgba(60, 50, 30, 0.16), rgba(60, 50, 30, 0.04) 1.6rem, transparent 3.2rem),
+    var(--color-paper);
   box-shadow:
-    0 1px 1px rgba(0, 0, 0, 0.06),
-    0 10px 30px rgba(40, 36, 28, 0.14),
-    /* page block edge peeking out behind */
-    6px 6px 0 -1px #f3f1ec,
-    6px 6px 0 0 rgba(0, 0, 0, 0.06);
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    /* page block: edges of the pages underneath */
+    2px 2px 0 -0.5px #f4f1ea,
+    2px 2px 0 0 #ddd8cc,
+    4px 4px 0 -0.5px #f1ede4,
+    4px 4px 0 0 #d6d0c2,
+    6px 6px 0 -0.5px #eee9df,
+    6px 6px 0 0 #cfc8b9;
 }
 
-/* Spiral binding: punched holes + wire rings, drawn with one repeating SVG. */
-.spiral {
+/* Hardcover behind the pages, with a darker spine on the left. */
+.notebook::before {
+  content: "";
   position: absolute;
-  top: 1.25rem;
-  bottom: 1.25rem;
-  left: calc(var(--spiral-width) / -2);
-  width: var(--spiral-width);
+  inset: calc(var(--cover) * -1) calc(var(--cover) * -1 - 6px) calc(var(--cover) * -1 - 6px) calc(var(--cover) * -1.6);
+  z-index: 0;
+  border-radius: 6px 14px 14px 6px;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 1.4rem),
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+    var(--color-cover);
+  box-shadow: 0 18px 40px rgba(30, 26, 18, 0.32), 0 3px 8px rgba(30, 26, 18, 0.2);
+}
+
+/* Ribbon bookmark in the gutter, hanging out of the bottom of the book. */
+.ribbon {
+  position: absolute;
+  top: -0.2rem;
+  bottom: -3.2rem;
+  left: 2.1rem;
+  z-index: 3;
+  width: 0.85rem;
   pointer-events: none;
-  background: url("../images/spiral-ring.svg") repeat-y center top / 100% 2.5rem;
+  background: linear-gradient(to right, #d9ad2b, var(--color-accent) 45%, #e6bb3a);
+  box-shadow: 1px 1px 2px rgba(60, 45, 10, 0.25);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.55rem), 0 100%);
 }
 
 /* Heading area: name on the left, language + NO./DATE. fields on the right. */
@@ -84,8 +107,9 @@ body.desk {
   text-decoration: none;
 }
 
-body[data-page="home"] .note-brand {
-  visibility: hidden; /* the big name is already on the page */
+body[data-page="home"] .note-brand,
+body[data-page="home"] .note-fields {
+  visibility: hidden; /* the first page shows the name and year itself */
 }
 
 .note-meta {
@@ -111,7 +135,7 @@ body[data-page="home"] .note-brand {
 
 .note-lang a[aria-current="true"] {
   color: var(--color-text);
-  background: linear-gradient(transparent 55%, #fff1a1 55%);
+  background: linear-gradient(transparent 55%, var(--color-accent-soft) 55%);
 }
 
 .note-font {
@@ -217,15 +241,12 @@ body[data-page="home"] .note-brand {
 }
 
 .flag {
-  --flag: #ffd75e;
+  --flag: #f3ead0; /* cream index tab */
 }
 
-.flag-1 { --flag: #ffd75e; }
-.flag-2 { --flag: #ff9fb3; }
-.flag-3 { --flag: #8fcfff; }
-.flag-4 { --flag: #9fe0a0; }
-.flag-5 { --flag: #c7b5ff; }
-.flag-6 { --flag: #ffb780; }
+.flag a[aria-current="page"] {
+  --flag: var(--color-accent);
+}
 
 /* Film-type index flag: translucent stem stuck on the page, solid coloured tip. */
 .flag a {
@@ -237,9 +258,9 @@ body[data-page="home"] .note-brand {
   border-radius: 2px 7px 7px 2px;
   background:
     linear-gradient(to right,
-      color-mix(in srgb, var(--flag) 38%, transparent) 0 var(--tab-overlap),
+      color-mix(in srgb, var(--flag) 45%, transparent) 0 var(--tab-overlap),
       var(--flag) var(--tab-overlap));
-  box-shadow: 1px 2px 3px rgba(40, 36, 28, 0.14);
+  box-shadow: 1px 2px 3px rgba(40, 36, 28, 0.18), inset 0 0 0 1px rgba(120, 100, 50, 0.12);
   color: #2b2e35;
   font-size: 0.86rem;
   font-weight: 600;
@@ -250,6 +271,7 @@ body[data-page="home"] .note-brand {
 }
 
 .flag a:hover {
+  --flag: var(--color-accent-soft);
   text-decoration: none;
   transform: translateX(0);
 }
@@ -261,13 +283,8 @@ body[data-page="home"] .note-brand {
   box-shadow: 2px 3px 6px rgba(40, 36, 28, 0.22);
 }
 
-/* Highlighter colour of the page title follows the page's flag colour. */
-body[data-page="home"] { --page-flag: #ffd75e; }
-body[data-page="research"] { --page-flag: #ff9fb3; }
-body[data-page="publications"] { --page-flag: #8fcfff; }
-body[data-page="awards"] { --page-flag: #9fe0a0; }
-body[data-page="news"] { --page-flag: #c7b5ff; }
-body[data-page="academic-service"] { --page-flag: #ffb780; }
+/* Highlighter colour of titles and section stickers: the point yellow. */
+body { --page-flag: var(--color-accent); }
 
 /* Writing on the lines ------------------------------------------------------
    Inside the page every line box is exactly one rule tall and every vertical
@@ -308,7 +325,7 @@ body[data-page="academic-service"] { --page-flag: #ffb780; }
   padding: 0 0.12em;
   font-size: 2.2rem;
   line-height: calc(var(--rule) * 2);
-  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--page-flag, #ffd75e) 55%, transparent) 58%);
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--page-flag) 70%, transparent) 58%);
 }
 
 .note-body .page-header h1 + * {
@@ -521,6 +538,98 @@ body[data-page="academic-service"] .timeline-when {
   margin: var(--rule) auto;
 }
 
+/* Home: the diary's first page ------------------------------------------------
+   An unruled title area (year + owner nameplate), then the ruled pages resume. */
+.note-body .front-page {
+  position: relative;
+  margin: calc(var(--rule) * -1) 0 var(--rule);
+  padding: var(--rule) 0 calc(var(--rule) * 2);
+  background: var(--color-paper);
+  text-align: center;
+}
+
+.note-body .front-year {
+  color: transparent;
+  font-family: var(--font-name);
+  font-size: 3rem;
+  font-style: italic;
+  line-height: calc(var(--rule) * 3);
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 1.2px #b99a3c;
+}
+
+.note-body .front-plate {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 26rem);
+  gap: var(--space-7);
+  align-items: center;
+  margin-top: var(--rule);
+  padding: var(--rule) var(--space-7);
+  border-radius: 6px;
+  text-align: left;
+  /* nameplate: double frame in the point colour */
+  box-shadow: inset 0 0 0 2px var(--color-accent), inset 0 0 0 6px var(--color-paper), inset 0 0 0 7px var(--color-accent-soft);
+}
+
+.note-body .front-kicker {
+  color: #9a7a1c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.note-body .front-owner .profile-name {
+  font-size: clamp(2.1rem, 4vw, 2.6rem);
+  line-height: calc(var(--rule) * 2);
+}
+
+.note-body .front-fields {
+  display: grid;
+  margin: 0;
+}
+
+.note-body .front-fields div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  /* writing line drawn inside the row, so rows stay exactly one rule tall */
+  background: linear-gradient(to bottom, transparent calc(100% - 1px), #c9c2ad calc(100% - 1px));
+}
+
+.note-body .front-fields dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.note-body .front-fields dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.note-body .front-owner .link-list {
+  margin-top: var(--rule);
+}
+
+.note-body .front-photo img.profile-photo {
+  height: calc(var(--rule) * 10);
+}
+
+.note-body .front-about {
+  margin-bottom: var(--rule);
+}
+
+.note-body .front-about .profile-bio {
+  margin-top: 0;
+}
+
+body[data-page="home"] .note-head {
+  border-bottom-color: transparent;
+}
+
 /* Responsive ------------------------------------------------------------------ */
 /* Not enough room on the right: flags stand on the top edge of the page. */
 @media (max-width: 1180px) {
@@ -571,7 +680,7 @@ body[data-page="academic-service"] .timeline-when {
 
 @media (max-width: 720px) {
   .notebook {
-    --spiral-width: 3rem;
+    --cover: 0.6rem;
     width: calc(100% - 2.5rem);
     left: 0.6rem;
   }
@@ -589,9 +698,6 @@ body[data-page="academic-service"] .timeline-when {
     padding: 1.25rem 1.1rem 1rem 2.4rem;
   }
 
-  .spiral {
-    background-size: 100% 1.875rem;
-  }
 
   .notebook .profile-media {
     width: fit-content;
@@ -612,6 +718,27 @@ body[data-page="academic-service"] .timeline-when {
 
   .note-fields div {
     min-width: 0;
+  }
+
+  .ribbon {
+    left: 0.85rem;
+    width: 0.6rem;
+  }
+
+  .note-body .front-plate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--rule);
+    padding-inline: var(--space-4);
+  }
+
+  .note-body .front-owner {
+    width: 100%;
+  }
+
+  .note-body .front-fields div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
   }
 
   body[data-page="home"] .note-brand {

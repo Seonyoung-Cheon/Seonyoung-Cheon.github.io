@@ -1,13 +1,16 @@
 /** Notebook chrome: flag-tab navigation, page heading fields (NO. / DATE.), footer. */
 import { html } from "../../src/html.js";
 import { FONTS } from "./head.js";
+import { linkList } from "./primitives.js";
+import { profileBrief, profileLinks, emailText } from "./profile.js";
+import { raw } from "../../src/html.js";
 
 /** Menu as index flag stickers stuck to the edge of the page. */
 export function flagTabs(ctx, { currentId }) {
   const { navigation, l, t, pageUrl, pagePath } = ctx;
   return html`<nav class="flag-tabs" aria-label="${t("a11y.main_navigation")}">
   <ul>${navigation.map(
-    (item, i) => html`<li class="flag flag-${(i % 6) + 1}"><a href="${pageUrl(pagePath(item.id))}"${
+    (item) => html`<li class="flag"><a href="${pageUrl(pagePath(item.id))}"${
       item.id === currentId ? html` aria-current="page"` : ""
     }>${l(item.label)}</a></li>`
   )}</ul>
@@ -57,4 +60,38 @@ function fontPicker(ctx) {
     ([id, preset]) => html`<option value="${id}"${id === current ? html` selected` : ""}>${preset.label}</option>`
   )}</select>
 </label>`;
+}
+
+/**
+ * Home as the first page of a diary: the year, an owner nameplate
+ * ("This diary belongs to …") with the profile fields, then the introduction.
+ */
+export function frontPage(ctx) {
+  const { model, l, t, asset, md, buildDate } = ctx;
+  const profile = model.profile;
+  const name = l(profile.name);
+  const image = profile.image ? asset(profile.image) : null;
+  const fields = [
+    [t("home.position"), l(profile.title)],
+    [t("home.affiliation"), l(profile.affiliation)],
+    [t("home.email"), profile.email ? emailText(profile.email) : ""],
+    [t("home.location"), l(profile.location)],
+  ].filter(([, value]) => value);
+  const links = profileLinks(ctx);
+  return html`<section class="front-page" aria-labelledby="profile-name">
+  <p class="front-year">${buildDate.slice(0, 4)}</p>
+  <div class="front-plate">
+    ${image ? html`<div class="profile-media front-photo"><img class="profile-photo" src="${image}" alt="${t("a11y.profile_photo", { name })}" width="220" height="275" /></div>` : ""}
+    <div class="front-owner">
+      <p class="front-kicker">${t("home.diary_owner")}</p>
+      <h1 id="profile-name" class="profile-name">${name}</h1>
+      <dl class="front-fields">${fields.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
+      ${linkList(links)}
+    </div>
+  </div>
+</section>
+<section class="front-about">
+  <div class="profile-bio prose">${raw(md.block(l(profile.biography)))}</div>
+  ${profileBrief(ctx)}
+</section>`;
 }

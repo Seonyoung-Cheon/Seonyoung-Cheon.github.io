@@ -353,7 +353,7 @@ img.profile-photo {
 .author-self {
   padding: 0 0.15em;
   border-radius: 2px;
-  background: #fff3a8;
+  background: var(--color-accent-soft, #fff3a8);
   color: inherit;
   font-weight: inherit;
   -webkit-box-decoration-break: clone;

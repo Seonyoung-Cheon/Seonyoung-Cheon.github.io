@@ -46,18 +46,30 @@ export function profileBrief(ctx) {
   return html`${briefList(t("home.education"), education)}${briefList(t("home.experience"), experience)}`;
 }
 
-export function profileHero(ctx) {
-  const { model, l, t, asset, md, cvFiles } = ctx;
-  const profile = model.profile;
-  const name = l(profile.name);
-  const image = profile.image ? asset(profile.image) : null;
-  const location = l(profile.location);
-  const links = Object.entries(profile.links ?? {})
+/** Profile links (GitHub, …) followed by the CV PDFs. */
+export function profileLinks(ctx) {
+  const { model, asset, cvFiles } = ctx;
+  const links = Object.entries(model.profile.links ?? {})
     .filter(([, href]) => href)
     .map(([key, href]) => ({ label: LINK_LABELS[key] ?? key, href: asset(href) }));
   for (const [cvLocale, href] of Object.entries(cvFiles)) {
     links.push({ label: CV_LABELS[cvLocale] ?? `CV(${cvLocale})`, href });
   }
+  return links;
+}
+
+/** Email as a mailto link, or as plain text when deliberately obfuscated. */
+export function emailText(email) {
+  return EMAIL.test(email) ? html`<a href="mailto:${email}">${email}</a>` : email;
+}
+
+export function profileHero(ctx) {
+  const { model, l, t, asset, md } = ctx;
+  const profile = model.profile;
+  const name = l(profile.name);
+  const image = profile.image ? asset(profile.image) : null;
+  const location = l(profile.location);
+  const links = profileLinks(ctx);
 
   return html`<section class="profile" aria-labelledby="profile-name">
   <div class="profile-media">
@@ -72,7 +84,7 @@ export function profileHero(ctx) {
     <dl class="profile-facts">
       ${profile.email
         ? html`<div><dt>${t("home.email")}</dt><dd>${
-            EMAIL.test(profile.email) ? html`<a href="mailto:${profile.email}">${profile.email}</a>` : profile.email
+            emailText(profile.email)
           }</dd></div>`
         : ""}
       ${location ? html`<div><dt>${t("home.location")}</dt><dd>${location}</dd></div>` : ""}

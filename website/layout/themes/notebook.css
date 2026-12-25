@@ -11,9 +11,12 @@
   --color-text: #23262d;
   --color-muted: #5b6474;
   --color-line: #dfe3e8;
-  --color-primary: #2a4a9a; /* blue ink */
-  --color-primary-strong: #163b80;
-  --color-primary-soft: #eaf0fb;
+  --color-primary: #7a5a0c; /* dark mustard ink */
+  --color-accent: #f2c94c; /* point colour: deep pastel yellow */
+  --color-accent-soft: #f8e3a1;
+  --color-cover: #2f3440; /* diary hardcover */
+  --color-primary-strong: #5c4306;
+  --color-primary-soft: #fbf1d3;
   --color-international: #1f4fa8;
   --color-international-soft: #eaf0fb;
   --color-domestic: #8a4b0f;

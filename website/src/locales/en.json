@@ -48,7 +48,10 @@
     "location": "Location",
     "teaching": "Teaching",
     "gpa": "GPA",
-    "coursework": "Coursework"
+    "coursework": "Coursework",
+    "diary_owner": "This diary belongs to",
+    "position": "Position",
+    "affiliation": "Affiliation"
   },
   "cv": {
     "download": "Download CV",

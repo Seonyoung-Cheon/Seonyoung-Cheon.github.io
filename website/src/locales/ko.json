@@ -48,7 +48,10 @@
     "location": "위치",
     "teaching": "강의",
     "gpa": "학점",
-    "coursework": "주요 수강 과목"
+    "coursework": "주요 수강 과목",
+    "diary_owner": "이 다이어리의 주인",
+    "position": "직위",
+    "affiliation": "소속"
   },
   "cv": {
     "download": "CV 다운로드",
