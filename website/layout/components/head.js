@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { html, raw } from "../../src/html.js";
 
-const FONTS = JSON.parse(fs.readFileSync(fileURLToPath(new URL("../themes/fonts.json", import.meta.url)), "utf8"));
+export const FONTS = JSON.parse(fs.readFileSync(fileURLToPath(new URL("../themes/fonts.json", import.meta.url)), "utf8"));
 const NAME_FONT = "https://fonts.googleapis.com/css2?family=Tinos:ital@1&display=swap";
 
 function fontVars(preset) {
@@ -17,10 +17,11 @@ export function documentHead(ctx, { currentId, path, title, description }) {
   const absolute = (href) => (site.site_url ? site.site_url.replace(/\/+$/, "") + href : href);
   const fontId = FONTS.presets[site.layout?.font] ? site.layout.font : FONTS.default;
   const font = FONTS.presets[fontId];
-  // ?font=<id> previews another preset (remembered in localStorage; ?font=reset clears it).
+  // window.applyFont(id) switches presets in place; the choice (from the font picker or ?font=<id>)
+  // is remembered in localStorage. ?font=reset clears it.
   const fontScript = `(function(){var P=${JSON.stringify(
     Object.fromEntries(Object.entries(FONTS.presets).map(([id, p]) => [id, { s: p.stylesheet, v: fontVars(p) }]))
-  )};var q=new URLSearchParams(location.search).get("font");try{if(q==="reset"){localStorage.removeItem("font");}else if(q&&P[q]){localStorage.setItem("font",q);}var id=localStorage.getItem("font");}catch(e){var id=q;}if(id&&P[id]){document.getElementById("font-css").href=P[id].s;document.documentElement.style.cssText+=P[id].v;document.documentElement.dataset.font=id;}})();`;
+  )},D=${JSON.stringify(fontId)},root=document.documentElement;function store(id){try{id===D?localStorage.removeItem("font"):localStorage.setItem("font",id);}catch(e){}}window.applyFont=function(id,save){if(!P[id])return;document.getElementById("font-css").href=P[id].s;P[id].v.split(";").forEach(function(d){var i=d.indexOf(":");if(i>0)root.style.setProperty(d.slice(0,i),d.slice(i+1));});root.dataset.font=id;if(save)store(id);};root.dataset.font=D;var q=new URLSearchParams(location.search).get("font"),id=null;if(q==="reset"){store(D);}else if(q&&P[q]){store(q);}try{id=localStorage.getItem("font");}catch(e){id=q;}if(id&&id!==D)window.applyFont(id);})();`;
   return html`<meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${fullTitle}</title>
