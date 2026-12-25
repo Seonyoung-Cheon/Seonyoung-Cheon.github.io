@@ -12,7 +12,8 @@
   "base_path": "/",
   "layout": {
     "template": "notebook",
-    "theme": "notebook"
+    "theme": "notebook",
+    "font": "barlow"
   },
   "home": {
     "news_limit": 3

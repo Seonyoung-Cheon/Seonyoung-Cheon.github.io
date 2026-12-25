@@ -63,12 +63,13 @@ function writeFile(file, contents) {
 function bundleCss(layout) {
   const parts = [
     path.join(LAYOUT_DIR, "themes", `${layout.theme}.css`),
-    path.join(LAYOUT_DIR, "templates", `${layout.template}.css`),
     ...fs
       .readdirSync(path.join(LAYOUT_DIR, "components"))
       .filter((f) => f.endsWith(".css"))
       .sort()
       .map((f) => path.join(LAYOUT_DIR, "components", f)),
+    // Template last, so a template can restyle shared components.
+    path.join(LAYOUT_DIR, "templates", `${layout.template}.css`),
   ];
   return parts
     .filter((file) => fs.existsSync(file))

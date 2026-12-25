@@ -40,6 +40,7 @@ website/
 │   ├── components/          reusable blocks (publication, award, timeline, …)
 │   └── themes/              colors, fonts, spacing (notebook.css, default.css)
 │                            switch with site.json → layout: {template, theme}
+│                            fonts.json: free (OFL) font presets → layout.font; preview with ?font=<id>
 ├── schemas/                 JSON Schemas for every content type
 ├── scripts/                 validate.js, dev-server.js
 ├── assets/                  images → served at /assets/…

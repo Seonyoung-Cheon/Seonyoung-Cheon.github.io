@@ -48,6 +48,11 @@
         "theme": {
           "type": "string",
           "minLength": 1
+        },
+        "font": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Font preset id from website/layout/themes/fonts.json"
         }
       },
       "required": [

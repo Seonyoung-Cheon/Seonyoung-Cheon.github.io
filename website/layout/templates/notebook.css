@@ -29,7 +29,7 @@ body.desk {
 .notebook {
   --tab-width: 10.5rem;
   --tab-overlap: 1.5rem;
-  --spiral-width: 3.5rem;
+  --spiral-width: 4rem;
   position: relative;
   width: min(100% - var(--tab-width) - 3rem, 66rem);
   margin: 2.5rem auto 3.5rem;
@@ -41,7 +41,7 @@ body.desk {
   position: relative;
   z-index: 1;
   min-height: calc(100vh - 6rem);
-  padding: 2.25rem 3.25rem 1.5rem 4.5rem;
+  padding: 2.25rem 3.25rem 1.5rem 4.75rem;
   border-radius: 3px 10px 10px 3px;
   background: var(--color-paper);
   box-shadow:
@@ -60,8 +60,7 @@ body.desk {
   left: calc(var(--spiral-width) / -2);
   width: var(--spiral-width);
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40' viewBox='0 0 56 40'%3E%3Ccircle cx='40' cy='20' r='4.6' fill='%23555a62' fill-opacity='.5'/%3E%3Cpath d='M40 16C20 6 2 10 6 20c3 8 20 8 34 4' fill='none' stroke='%23a3a9b2' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M40 16C20 6 2 10 6 20c3 8 20 8 34 4' fill='none' stroke='%23f1f3f5' stroke-width='1.5' stroke-linecap='round' transform='translate(0 -.8)'/%3E%3C/svg%3E")
-    repeat-y center top / 100% 2.5rem;
+  background: url("../images/spiral-ring.svg") repeat-y center top / 100% 2.5rem;
 }
 
 /* Heading area: name on the left, language + NO./DATE. fields on the right. */
@@ -148,10 +147,12 @@ body[data-page="home"] .note-brand {
 /* Ruled body: one faint line every --rule, starting below the heading area. */
 .note-body {
   display: block;
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-7);
+  padding-top: var(--rule);
+  padding-bottom: calc(var(--rule) * 2);
   background-image: linear-gradient(to bottom, transparent calc(var(--rule) - 1px), var(--color-rule) calc(var(--rule) - 1px));
   background-size: 100% var(--rule);
+  /* Shift the lines so each one sits just under the text baseline of its row. */
+  background-position: 0 var(--rule-shift, -0.2rem);
 }
 
 .note-body:focus {
@@ -159,8 +160,7 @@ body[data-page="home"] .note-brand {
 }
 
 .note-foot {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-2);
   color: var(--color-muted);
   font-size: 0.8rem;
 }
@@ -205,7 +205,8 @@ body[data-page="home"] .note-brand {
 .flag a {
   position: relative;
   display: block;
-  width: calc(var(--tab-width) - 1rem);
+  width: max-content;
+  min-width: calc(var(--tab-width) - 1rem);
   padding: 0.42rem 0.8rem 0.42rem calc(var(--tab-overlap) + 0.7rem);
   border-radius: 2px 7px 7px 2px;
   background:
@@ -228,43 +229,10 @@ body[data-page="home"] .note-brand {
 }
 
 .flag a[aria-current="page"] {
-  width: var(--tab-width);
+  min-width: var(--tab-width);
   font-weight: 700;
   transform: translateX(0.35rem);
   box-shadow: 2px 3px 6px rgba(40, 36, 28, 0.22);
-}
-
-/* Page headings and sections on paper --------------------------------------- */
-.page-header {
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--space-3);
-  border-bottom: 0;
-}
-
-.page-header h1 {
-  display: inline;
-  padding: 0 0.12em;
-  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--page-flag, #ffd75e) 55%, transparent) 62%);
-}
-
-.section + .section {
-  margin-top: var(--space-7);
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
-  padding-bottom: var(--space-2);
-  border-bottom: 1.5px solid var(--color-text);
-}
-
-.section-action {
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* Highlighter colour of the page title follows the page's flag colour. */
@@ -275,18 +243,215 @@ body[data-page="awards"] { --page-flag: #9fe0a0; }
 body[data-page="news"] { --page-flag: #c7b5ff; }
 body[data-page="academic-service"] { --page-flag: #ffb780; }
 
-/* Shared components, adapted to paper. */
-.notebook .filter-bar {
-  border: 1px dashed #b9bfc8;
-  background: rgba(255, 255, 255, 0.7);
+/* Writing on the lines ------------------------------------------------------
+   Inside the page every line box is exactly one rule tall and every vertical
+   gap is a whole number of rules, so text always sits on the printed lines.
+   Borders that would shift the rhythm are replaced with inset box-shadows. */
+.note-body,
+.note-body * {
+  line-height: var(--rule);
+}
+
+.note-body :is(p, ul, ol, dl, dd, figure, blockquote, details, summary, h1, h2, h3, h4) {
+  margin-block: 0;
+}
+
+.note-body :is(.publication, .award, .timeline-item, .project, .news-list li, .topic, .news-card) {
+  margin: 0 0 var(--rule);
+  padding-block: 0;
+  border: 0;
+}
+
+.note-body :is(.publication, .award, .timeline-item, .project):last-child {
+  margin-bottom: 0;
+}
+
+.note-body .news-list li {
+  margin-bottom: 0;
+}
+
+/* Page title: highlighted, two rules tall. */
+.note-body .page-header {
+  margin: 0 0 var(--rule);
+  padding: 0;
+  border: 0;
+}
+
+.note-body .page-header h1 {
+  display: inline;
+  padding: 0 0.12em;
+  font-size: 2.2rem;
+  line-height: calc(var(--rule) * 2);
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--page-flag, #ffd75e) 55%, transparent) 58%);
+}
+
+.note-body .page-header h1 + * {
+  display: block;
+}
+
+/* Section titles: same size as before, no heavy rule; a small flag-coloured sticker marks them. */
+.note-body .section + .section,
+.note-body .pub-section + .pub-section {
+  margin-top: var(--rule);
+}
+
+.note-body .section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 0 var(--rule);
+  padding: 0;
+  border: 0;
+}
+
+.note-body .section-head h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.note-body .section-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  background: var(--page-flag, #ffd75e);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.08);
+  transform: translateY(-0.1rem) rotate(-6deg);
+}
+
+.section-action {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-body .year-group + .year-group {
+  margin-top: var(--rule);
+}
+
+.note-body .year-heading {
+  margin: 0;
+}
+
+.note-body .research-overview {
+  margin-bottom: var(--rule);
+}
+
+/* Lists and small blocks: no extra vertical spacing. */
+.note-body :is(.tag-list, .link-list, .bullet-list, .badges, .profile-facts, .timeline-subtitle,
+  .timeline-meta, .timeline-description, .publication-venue, .publication-abstract, .award-org,
+  .award-description, .profile-title, .project-updated, .topic-related, .news-meta, .news-summary) {
+  margin-block: 0;
+}
+
+.note-body .bullet-list li + li,
+.note-body .timeline-description p {
+  margin: 0;
+}
+
+.note-body :is(.publication, .publication-list, .topic-list, .news-grid) {
+  gap: 0;
+}
+
+.note-body .tag-list,
+.note-body .profile-facts,
+.note-body .link-list {
+  row-gap: 0;
+}
+
+/* Pills and badges fit inside one rule. */
+.note-body .tag-list li {
+  margin-block: 2px;
+  padding-block: 0;
+  line-height: calc(var(--rule) - 6px);
+}
+
+.note-body .badges {
+  align-items: center;
+  min-height: var(--rule);
+}
+
+.note-body .badge {
+  padding-block: 0;
+  line-height: calc(var(--rule) - 8px);
+}
+
+.note-body .publication-abstract p {
+  margin: 0;
+  padding-block: 0;
+}
+
+/* Boxes: two rules tall, outlines drawn without affecting layout. */
+.note-body .filter-bar {
+  display: flex;
+  align-items: center;
+  height: calc(var(--rule) * 2);
+  margin: 0 0 var(--rule);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 1px #c3c8d0;
+}
+
+.note-body .filter-bar[hidden] {
+  display: none;
+}
+
+.note-body .filter-field select {
+  min-height: 0;
+  height: calc(var(--rule) * 1.5);
+}
+
+.note-body :is(.topic, .news-card, .empty-state) {
+  padding: var(--rule) var(--space-5);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.note-body .news-card.is-featured {
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+/* Home: profile grid in whole rules; the taped photo is exactly 11 rules tall. */
+.note-body .profile {
+  gap: var(--rule) var(--space-7);
+  margin-bottom: var(--rule);
+}
+
+.note-body .profile-name {
+  font-size: clamp(2.2rem, 4.5vw, 2.75rem);
+  line-height: calc(var(--rule) * 2);
+}
+
+.note-body .profile-bio,
+.note-body .profile-brief {
+  margin-top: var(--rule);
+}
+
+.note-body .profile-details > :first-child {
+  margin-top: 0;
+}
+
+.note-body .profile-brief-title {
+  margin: 0;
+}
+
+.note-body .profile-brief li {
+  padding-block: 0;
 }
 
 .notebook .profile-media {
   position: relative;
 }
 
-/* Profile photo taped onto the page. */
 .notebook img.profile-photo {
+  box-sizing: border-box;
+  width: auto;
+  height: calc(var(--rule) * 11);
   padding: 8px 8px 10px;
   border-radius: 3px;
   background: #fff;
@@ -305,6 +470,29 @@ body[data-page="academic-service"] { --page-flag: #ffb780; }
   background: rgba(255, 236, 160, 0.72);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   transform: translateX(-50%) rotate(-4deg);
+}
+
+/* Academic Service lists only years: keep the date column narrow. */
+body[data-page="academic-service"] .timeline-item {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+body[data-page="academic-service"] .timeline-when {
+  white-space: nowrap;
+}
+
+/* News articles and Markdown: headings and images snap back onto the lines. */
+.note-body .prose :is(h2, h3) {
+  margin: var(--rule) 0 0;
+}
+
+.note-body .prose p + p {
+  margin-top: var(--rule);
+}
+
+.note-body .prose img {
+  margin: var(--rule) auto;
 }
 
 /* Responsive ------------------------------------------------------------------ */
@@ -334,6 +522,7 @@ body[data-page="academic-service"] { --page-flag: #ffb780; }
 
   .flag a {
     width: auto;
+    min-width: 0;
     padding: 0.5rem 0.85rem calc(0.45rem + var(--tab-overlap));
     border-radius: 7px 7px 0 0;
     background:
@@ -349,13 +538,14 @@ body[data-page="academic-service"] { --page-flag: #ffb780; }
 
   .flag a[aria-current="page"] {
     width: auto;
+    min-width: 0;
     transform: translateY(-0.1rem);
   }
 }
 
 @media (max-width: 720px) {
   .notebook {
-    --spiral-width: 2.6rem;
+    --spiral-width: 3rem;
     width: calc(100% - 2.5rem);
     left: 0.6rem;
   }
@@ -370,11 +560,11 @@ body[data-page="academic-service"] { --page-flag: #ffb780; }
   }
 
   .paper {
-    padding: 1.25rem 1.1rem 1rem 2.1rem;
+    padding: 1.25rem 1.1rem 1rem 2.4rem;
   }
 
   .spiral {
-    background-size: 100% 2rem;
+    background-size: 100% 1.875rem;
   }
 
   .notebook .profile-media {
