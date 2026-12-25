@@ -131,7 +131,7 @@ body[data-page="home"] .note-brand {
   background-image: linear-gradient(to bottom, transparent calc(var(--rule) - 1px), var(--color-rule) calc(var(--rule) - 1px));
   background-size: 100% var(--rule);
   /* Shift the lines so each one sits just under the text baseline of its row. */
-  background-position: 0 var(--rule-shift, -0.2rem);
+  background-position: 0 var(--rule-shift, -0.34rem);
 }
 
 .note-body:focus {
@@ -269,7 +269,8 @@ body { --page-flag: var(--color-accent); }
 
 .note-body .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  height: var(--rule);
   justify-content: space-between;
   gap: var(--space-4);
   margin: 0 0 var(--rule);
@@ -534,7 +535,19 @@ body[data-page="academic-service"] .timeline-when {
 }
 
 .note-body .front-photo img.profile-photo {
+  display: block;
   height: calc(var(--rule) * 10);
+}
+
+/* Keep every row of the first page and the brief lists exactly on the grid. */
+.note-body .front-plate {
+  vertical-align: top;
+}
+
+.note-body .profile-brief li,
+.note-body .front-fields div {
+  height: var(--rule);
+  align-items: center;
 }
 
 .note-body .front-about {
