@@ -1,5 +1,5 @@
 {
-  "_comment": "Font presets (all SIL Open Font License, free for web use). Pick one in site.json → layout.font; preview any with ?font=<id>.",
+  "_comment": "Font presets (all SIL Open Font License, free for web use). Pick one in site.json → layout.font.",
   "default": "barlow",
   "presets": {
     "barlow": {

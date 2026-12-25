@@ -13,7 +13,7 @@
   "layout": {
     "template": "notebook",
     "theme": "notebook",
-    "font": "barlow"
+    "font": "gowun-dodum"
   },
   "home": {
     "news_limit": 3

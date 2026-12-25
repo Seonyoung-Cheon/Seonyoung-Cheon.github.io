@@ -1,6 +1,5 @@
 /** Notebook chrome: flag-tab navigation, page heading fields (NO. / DATE.), footer. */
 import { html } from "../../src/html.js";
-import { FONTS } from "./head.js";
 import { linkList } from "./primitives.js";
 import { profileBrief, profileLinks, emailText } from "./profile.js";
 import { raw } from "../../src/html.js";
@@ -33,7 +32,6 @@ export function noteHead(ctx, { currentId, path }) {
           }>${site.locale_names?.[target] ?? target.toUpperCase()}</a></li>`
         )}</ul>`
       : ""}
-    ${fontPicker(ctx)}
     <dl class="note-fields">
       <div><dt>NO.</dt><dd>${no}</dd></div>
       <div><dt>DATE.</dt><dd><time datetime="${buildDate.slice(0, 10)}">${date}</time></dd></div>
@@ -49,25 +47,12 @@ export function noteFoot(ctx) {
 </footer>`;
 }
 
-/** Font switcher: lists the presets from themes/fonts.json (works only with JavaScript). */
-function fontPicker(ctx) {
-  const { t, site } = ctx;
-  const current = FONTS.presets[site.layout?.font] ? site.layout.font : FONTS.default;
-  return html`<label class="note-font" data-font-picker-wrap hidden>
-  <span aria-hidden="true">Aa</span>
-  <span class="visually-hidden">${t("a11y.font")}</span>
-  <select data-font-picker>${Object.entries(FONTS.presets).map(
-    ([id, preset]) => html`<option value="${id}"${id === current ? html` selected` : ""}>${preset.label}</option>`
-  )}</select>
-</label>`;
-}
-
 /**
- * Home as the first page of a diary: the year, an owner nameplate
- * ("This diary belongs to …") with the profile fields, then the introduction.
+ * Home as the first page of a diary: the name written large, a nameplate with
+ * the photo and profile fields, then the introduction.
  */
 export function frontPage(ctx) {
-  const { model, l, t, asset, md, buildDate } = ctx;
+  const { model, l, t, asset, md } = ctx;
   const profile = model.profile;
   const name = l(profile.name);
   const image = profile.image ? asset(profile.image) : null;
@@ -79,12 +64,10 @@ export function frontPage(ctx) {
   ].filter(([, value]) => value);
   const links = profileLinks(ctx);
   return html`<section class="front-page" aria-labelledby="profile-name">
-  <p class="front-year">${buildDate.slice(0, 4)}</p>
+  <h1 id="profile-name" class="front-name">${name}</h1>
   <div class="front-plate">
     ${image ? html`<div class="profile-media front-photo"><img class="profile-photo" src="${image}" alt="${t("a11y.profile_photo", { name })}" width="220" height="275" /></div>` : ""}
     <div class="front-owner">
-      <p class="front-kicker">${t("home.diary_owner")}</p>
-      <h1 id="profile-name" class="profile-name">${name}</h1>
       <dl class="front-fields">${fields.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
       ${linkList(links)}
     </div>

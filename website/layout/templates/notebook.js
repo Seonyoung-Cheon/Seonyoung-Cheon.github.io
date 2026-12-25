@@ -1,6 +1,5 @@
 /**
- * Notebook template: the site is an open hardcover diary with ruled pages, a ribbon
- * bookmark, and the menu as index tabs on the page edge. Home is the diary's first page.
+ * Notebook template: the site is an open hardcover diary with ruled pages and the menu as index tabs on the page edge. Home is the diary's first page.
  * Select with site.json → layout: { "template": "notebook", "theme": "notebook" }.
  */
 import { html, raw } from "../../src/html.js";
@@ -19,7 +18,6 @@ ${html`<html lang="${locale}">
   <div class="notebook">
     ${flagTabs(ctx, { currentId })}
     <div class="paper">
-      <div class="ribbon" aria-hidden="true"></div>
       ${noteHead(ctx, { currentId, path })}
       <main id="main" class="note-body" tabindex="-1">
         ${body}

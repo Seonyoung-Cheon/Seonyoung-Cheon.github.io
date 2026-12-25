@@ -17,14 +17,6 @@
     });
   }
 
-  // Font picker (notebook template) ----------------------------------------
-  const fontPicker = document.querySelector("[data-font-picker]");
-  if (fontPicker && window.applyFont) {
-    fontPicker.closest("[data-font-picker-wrap]").hidden = false;
-    fontPicker.value = document.documentElement.dataset.font || fontPicker.value;
-    fontPicker.addEventListener("change", () => window.applyFont(fontPicker.value, true));
-  }
-
   // Year / scope filters ---------------------------------------------------
   document.querySelectorAll("[data-filter-root]").forEach((root) => {
     const controls = root.querySelector("[data-filter-controls]");

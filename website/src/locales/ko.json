@@ -3,7 +3,6 @@
     "skip_to_content": "본문으로 건너뛰기",
     "main_navigation": "주 메뉴",
     "toggle_navigation": "메뉴 열기/닫기",
-    "font": "글꼴",
     "language": "언어",
     "profile_photo": "{name} 프로필 사진"
   },
@@ -49,7 +48,6 @@
     "teaching": "강의",
     "gpa": "학점",
     "coursework": "주요 수강 과목",
-    "diary_owner": "이 다이어리의 주인",
     "position": "직위",
     "affiliation": "소속"
   },

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Template: notebook — an open hardcover diary with ruled pages on a desk.
-   Ribbon bookmark, page block, and the menu as index tabs on the right edge
+   Page block, and the menu as index tabs on the right edge
    of the page (top edge on narrower screens). Home is the first page.
    ========================================================================== */
 .skip-link {
@@ -72,20 +72,6 @@ body.desk {
   box-shadow: 0 18px 40px rgba(30, 26, 18, 0.32), 0 3px 8px rgba(30, 26, 18, 0.2);
 }
 
-/* Ribbon bookmark in the gutter, hanging out of the bottom of the book. */
-.ribbon {
-  position: absolute;
-  top: -0.2rem;
-  bottom: -3.2rem;
-  left: 2.1rem;
-  z-index: 3;
-  width: 0.85rem;
-  pointer-events: none;
-  background: linear-gradient(to right, #d9ad2b, var(--color-accent) 45%, #e6bb3a);
-  box-shadow: 1px 1px 2px rgba(60, 45, 10, 0.25);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.55rem), 0 100%);
-}
-
 /* Heading area: name on the left, language + NO./DATE. fields on the right. */
 .note-head {
   display: flex;
@@ -109,7 +95,7 @@ body.desk {
 
 body[data-page="home"] .note-brand,
 body[data-page="home"] .note-fields {
-  visibility: hidden; /* the first page shows the name and year itself */
+  visibility: hidden; /* the first page shows the name itself */
 }
 
 .note-meta {
@@ -136,32 +122,6 @@ body[data-page="home"] .note-fields {
 .note-lang a[aria-current="true"] {
   color: var(--color-text);
   background: linear-gradient(transparent 55%, var(--color-accent-soft) 55%);
-}
-
-.note-font {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.note-font select {
-  max-width: 15rem;
-  padding: 0.15rem 1.6rem 0.15rem 0.6rem;
-  border: 1px dashed #b3b9c2;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b717b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.55rem center;
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 500;
-  appearance: none;
-  cursor: pointer;
-}
-
-.note-font select:hover {
-  border-style: solid;
 }
 
 .note-fields {
@@ -548,14 +508,13 @@ body[data-page="academic-service"] .timeline-when {
   text-align: center;
 }
 
-.note-body .front-year {
-  color: transparent;
+.note-body .front-name {
   font-family: var(--font-name);
-  font-size: 3rem;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
   font-style: italic;
+  font-weight: 400;
   line-height: calc(var(--rule) * 3);
-  letter-spacing: 0.08em;
-  -webkit-text-stroke: 1.2px #b99a3c;
+  letter-spacing: 0;
 }
 
 .note-body .front-plate {
@@ -569,19 +528,6 @@ body[data-page="academic-service"] .timeline-when {
   text-align: left;
   /* nameplate: double frame in the point colour */
   box-shadow: inset 0 0 0 2px var(--color-accent), inset 0 0 0 6px var(--color-paper), inset 0 0 0 7px var(--color-accent-soft);
-}
-
-.note-body .front-kicker {
-  color: #9a7a1c;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.note-body .front-owner .profile-name {
-  font-size: clamp(2.1rem, 4vw, 2.6rem);
-  line-height: calc(var(--rule) * 2);
 }
 
 .note-body .front-fields {
@@ -612,6 +558,10 @@ body[data-page="academic-service"] .timeline-when {
 
 .note-body .front-owner .link-list {
   margin-top: var(--rule);
+}
+
+.note-body .front-owner {
+  min-width: 22rem;
 }
 
 .note-body .front-photo img.profile-photo {
@@ -720,11 +670,6 @@ body[data-page="home"] .note-head {
     min-width: 0;
   }
 
-  .ribbon {
-    left: 0.85rem;
-    width: 0.6rem;
-  }
-
   .note-body .front-plate {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -735,6 +680,7 @@ body[data-page="home"] .note-head {
 
   .note-body .front-owner {
     width: 100%;
+    min-width: 0;
   }
 
   .note-body .front-fields div {

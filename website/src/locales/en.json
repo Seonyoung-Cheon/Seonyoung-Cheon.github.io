@@ -3,7 +3,6 @@
     "skip_to_content": "Skip to content",
     "main_navigation": "Main navigation",
     "toggle_navigation": "Toggle navigation",
-    "font": "Font",
     "language": "Language",
     "profile_photo": "Profile photo of {name}"
   },
@@ -49,7 +48,6 @@
     "teaching": "Teaching",
     "gpa": "GPA",
     "coursework": "Coursework",
-    "diary_owner": "This diary belongs to",
     "position": "Position",
     "affiliation": "Affiliation"
   },
